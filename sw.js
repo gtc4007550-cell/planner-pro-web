@@ -1,4 +1,4 @@
-const CACHE_NAME = 'planner-pro-pwa-v1';
+const CACHE_NAME = 'planner-pro-pwa-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',

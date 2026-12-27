@@ -1,5 +1,7 @@
 # Planner Pro 網頁版（PWA）
 
+**網站：** https://gtc4007550-cell.github.io/planner-pro-web/
+
 這是一個免安裝、支援離線使用的繁體中文行事曆、任務、筆記與番茄鐘工具，資料儲存在瀏覽器本機（`localStorage`）。
 
 ## 加到主畫面 / 桌面當 App 用

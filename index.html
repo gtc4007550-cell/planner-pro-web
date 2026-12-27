@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237547f5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='sans-serif' font-size='34' font-weight='700' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#faf7f2" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2646,7 +2646,7 @@
       // ---------- Time Options (00:00 to 23:30) ----------
       function buildTimeOptions() {
         let html = `<option value="">全天／不指定時間</option>`;
-        for (let h = 6; h <= 23; h++) {
+        for (let h = 0; h <= 23; h++) {
           for (const m of [0, 30]) {
             const val = `${pad(h)}:${pad(m)}`;
             const period = h < 12 ? '上午' : h < 18 ? '下午' : '晚上';
@@ -2792,41 +2792,89 @@
       }
 
       // ---------- Store Load / Save ----------
+      function isRecord(value) {
+        return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+      }
+
+      function normalizeStore(parsed) {
+        if (!isRecord(parsed) || !Array.isArray(parsed.tasks) || !Array.isArray(parsed.notes)) return null;
+        if (parsed.projects !== undefined && !Array.isArray(parsed.projects)) return null;
+        if (!parsed.tasks.every(isRecord) || !parsed.notes.every(isRecord)) return null;
+        if (Array.isArray(parsed.projects) && !parsed.projects.every(isRecord)) return null;
+
+        const base = buildDefaultState();
+        const asString = (value, fallback = '') => (typeof value === 'string' ? value : fallback);
+        const asCount = (value) => (Number.isFinite(value) && value > 0 ? value : 0);
+        return {
+          ...base,
+          theme: ['classic', 'clean', 'dark'].includes(parsed.theme) ? parsed.theme : base.theme,
+          showBanner: typeof parsed.showBanner === 'boolean' ? parsed.showBanner : base.showBanner,
+          soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : base.soundEnabled,
+          pomodorosToday: asCount(parsed.pomodorosToday),
+          focusMinutesToday: asCount(parsed.focusMinutesToday),
+          pomodoroDate: asString(parsed.pomodoroDate, base.pomodoroDate),
+          projects: (parsed.projects || []).map(project => ({
+            key: asString(project.key, generateId('proj')),
+            label: asString(project.label, '未命名專案'),
+            cls: asString(project.cls),
+            color: asString(project.color, '#7547f5'),
+            isCustom: project.isCustom !== false
+          })),
+          tasks: parsed.tasks.map(t => ({
+            id: asString(t.id, generateId('t')),
+            title: asString(t.title),
+            priority: ['A', 'B', 'C'].includes(t.priority) ? t.priority : 'B',
+            date: asString(t.date, getTodayISO()),
+            dueDate: asString(t.dueDate),
+            time: asString(t.time),
+            repeat: Object.prototype.hasOwnProperty.call(REPEAT_LABELS, t.repeat) ? t.repeat : 'none',
+            category: asString(t.category, 'none'),
+            notes: asString(t.notes),
+            completed: t.completed === true,
+            completedDates: Array.isArray(t.completedDates)
+              ? t.completedDates.filter(value => typeof value === 'string')
+              : [],
+            subtasks: Array.isArray(t.subtasks)
+              ? t.subtasks.filter(isRecord).map(st => ({
+                  id: asString(st.id, generateId('st')),
+                  title: asString(st.title),
+                  completed: st.completed === true
+                }))
+              : []
+          })),
+          notes: parsed.notes.map(n => ({
+            id: asString(n.id, generateId('n')),
+            title: asString(n.title),
+            content: asString(n.content),
+            date: asString(n.date, getTodayISO()),
+            color: asString(n.color, 'purple'),
+            pinned: n.pinned === true
+          }))
+        };
+      }
+
       function loadStore() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('planner_pro_web_v1');
           if (!raw) return buildDefaultState();
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.tasks) || !Array.isArray(parsed.notes)) return buildDefaultState();
-          const base = buildDefaultState();
-          return {
-            ...base,
-            ...parsed,
-            projects: Array.isArray(parsed.projects) ? parsed.projects : [],
-            tasks: parsed.tasks.map(t => ({
-              time: '',
-              repeat: 'none',
-              category: 'none',
-              completedDates: [],
-              subtasks: [],
-              ...t
-            })),
-            notes: parsed.notes.map(n => ({
-              pinned: false,
-              color: 'purple',
-              ...n
-            }))
-          };
+          return normalizeStore(JSON.parse(raw)) || buildDefaultState();
         } catch {
           return buildDefaultState();
         }
       }
 
+      let storageWarningShown = false;
       function saveStore() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          storageWarningShown = false;
+          return true;
         } catch {
-          // ignore storage quota errors
+          if (!storageWarningShown) {
+            storageWarningShown = true;
+            setTimeout(() => showToast('儲存失敗：瀏覽器儲存空間可能不足，請先匯出備份'), 0);
+          }
+          return false;
         }
       }
 
@@ -3008,7 +3056,7 @@
         document.body.setAttribute('data-theme', activeTheme);
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta) {
-          themeMeta.setAttribute('content', activeTheme === 'dark' ? '#211e33' : '#ffffff');
+          themeMeta.setAttribute('content', { classic: '#faf7f2', clean: '#f4f6fb', dark: '#151322' }[activeTheme] || '#faf7f2');
         }
         document.getElementById('today-icon-num').textContent = parseISO(todayISO).getDate();
 
@@ -4255,16 +4303,23 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result));
-            if (!Array.isArray(parsed.tasks) || !Array.isArray(parsed.notes)) {
+            const imported = normalizeStore(JSON.parse(String(reader.result)));
+            if (!imported) {
               showToast('檔案格式不正確');
               return;
             }
-            store = { ...buildDefaultState(), ...parsed };
-            saveStore();
-            closeDrawer();
-            render();
-            showToast('已成功匯入備份資料');
+            openConfirm({
+              title: '匯入備份資料',
+              message: `將以備份中的 ${imported.tasks.length} 項任務、${imported.notes.length} 則筆記取代目前資料，確定要繼續嗎？`,
+              okText: '確定匯入',
+              onConfirm: () => {
+                store = imported;
+                const saved = saveStore();
+                closeDrawer();
+                render();
+                if (saved) showToast('已成功匯入備份資料');
+              }
+            });
           } catch {
             showToast('讀取檔案失敗');
           }
