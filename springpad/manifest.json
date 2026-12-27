@@ -1,0 +1,20 @@
+{
+  "name": "Springpad Classic 經典介面重製版",
+  "short_name": "Springpad",
+  "description": "忠實重現 2013–2014 年 Springpad 經典介面的網頁版筆記與收集簿工具，支援離線使用",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#F2B21B",
+  "background_color": "#F6F4EE",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

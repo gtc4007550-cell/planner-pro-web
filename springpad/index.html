@@ -1,0 +1,4477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2B21B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Springpad" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <title>Springpad Classic — 經典介面重製版</title>
+  <meta name="description" content="忠實重現 2013–2014 年 Springpad 4.5.7 經典 Android 介面的網頁版筆記與收集簿工具。" />
+  <style>
+    /* ============================================================
+       Springpad 4.5.7 Classic (2013–2014) Authentic Design System
+       ============================================================ */
+    :root {
+      /* Brand & Action Bar */
+      --sp-yellow-hi: #FAD43A;
+      --sp-yellow: #F2B21B;
+      --sp-yellow-lo: #DE930B;
+      --sp-yellow-border: #B27206;
+      --sp-spine-orange: #D98212;
+
+      --sp-bar-hi: #3D4249;
+      --sp-bar-mid: #31353B;
+      --sp-bar-lo: #262A2F;
+      --sp-bar-border: #1A1D21;
+
+      --sp-drawer-bg: #2B2F34;
+      --sp-drawer-deep: #22262A;
+      --sp-drawer-border: #1C1F23;
+      --sp-drawer-text: #D8DCE1;
+      --sp-drawer-muted: #8E96A0;
+      --sp-drawer-active: #1E2125;
+
+      /* Warm Paper Workspace */
+      --sp-canvas: #EBE8E1;
+      --sp-toolbar-hi: #F8F6F1;
+      --sp-toolbar-lo: #E8E5DC;
+      --sp-toolbar-border: #CBC6BA;
+
+      --sp-card-bg: #FFFFFF;
+      --sp-card-border: #D2CEC4;
+      --sp-card-bottom: #BEB8AB;
+      --sp-ink: #2C2E30;
+      --sp-ink-2: #5A5D62;
+      --sp-ink-3: #888C91;
+      --sp-link: #2E73B5;
+
+      /* Classic Springpad Category Colors */
+      --cat-note: #E5A514;
+      --cat-checklist: #2A9D8F;
+      --cat-task: #CF4646;
+      --cat-recipe: #E06D2B;
+      --cat-movie: #4E63A6;
+      --cat-book: #7A4B8C;
+      --cat-place: #489458;
+      --cat-product: #3879B0;
+      --cat-bookmark: #5A6470;
+
+      --font-ui: "Helvetica Neue", "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      --shadow-card: 0 1px 2px rgba(34, 28, 18, 0.10), 0 1px 0 rgba(255, 255, 255, 0.85) inset;
+      --shadow-card-hover: 0 4px 12px rgba(34, 28, 18, 0.16), 0 1px 2px rgba(34, 28, 18, 0.12);
+      --radius-crisp: 3px;
+      --topbar-h: 52px;
+      --drawer-w: 248px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--sp-ink);
+      background: #ECEAE3;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       Tactile Procedural Background Textures (Pure CSS, Offline-Safe)
+       ============================================================ */
+    .tex-paper {
+      background-color: #ECEAE3;
+      background-image:
+        radial-gradient(rgba(120, 108, 86, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(0,0,0,0.03) 100%);
+      background-size: 22px 22px, 14px 14px, 100% 100%;
+      background-position: 0 0, 7px 9px, 0 0;
+    }
+
+    .tex-cork {
+      background-color: #C79A6B;
+      background-image:
+        radial-gradient(rgba(96, 56, 22, 0.24) 1px, transparent 1.2px),
+        radial-gradient(rgba(245, 214, 173, 0.28) 1px, transparent 1.4px),
+        radial-gradient(rgba(74, 42, 16, 0.16) 2px, transparent 2.5px),
+        linear-gradient(180deg, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.12) 100%);
+      background-size: 16px 16px, 23px 23px, 37px 37px, 100% 100%;
+      background-position: 0 0, 8px 11px, 15px 4px, 0 0;
+    }
+
+    .tex-graph {
+      background-color: #FAF9F3;
+      background-image:
+        linear-gradient(to right, rgba(114, 166, 198, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(114, 166, 198, 0.24) 1px, transparent 1px),
+        linear-gradient(to right, rgba(114, 166, 198, 0.10) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(114, 166, 198, 0.10) 1px, transparent 1px);
+      background-size: 90px 90px, 90px 90px, 18px 18px, 18px 18px;
+    }
+
+    .tex-linen {
+      background-color: #E5DFD3;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(115, 102, 82, 0.055) 0px, rgba(115, 102, 82, 0.055) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0px, rgba(255, 255, 255, 0.28) 1px, transparent 1px, transparent 3px),
+        radial-gradient(ellipse at top, rgba(255,255,255,0.22), rgba(0,0,0,0.05));
+    }
+
+    .tex-denim {
+      background-color: #49637F;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(-45deg, rgba(16,28,44,0.14) 0, rgba(16,28,44,0.14) 1px, transparent 1px, transparent 4px),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.18));
+    }
+
+    .tex-wood {
+      background-color: #8E623F;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(45, 22, 8, 0.10) 0px, rgba(45, 22, 8, 0.10) 2px, transparent 2px, transparent 7px),
+        repeating-linear-gradient(0deg, rgba(255, 220, 180, 0.05) 0px, rgba(255, 220, 180, 0.05) 1px, transparent 1px, transparent 13px),
+        linear-gradient(90deg, rgba(0,0,0,0.14) 0%, rgba(255,255,255,0.06) 50%, rgba(0,0,0,0.16) 100%);
+    }
+
+    .tex-kraft {
+      background-color: #D6BF99;
+      background-image:
+        radial-gradient(rgba(110, 78, 38, 0.12) 1px, transparent 0),
+        radial-gradient(rgba(255, 240, 210, 0.18) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.12), rgba(110, 78, 38, 0.08));
+      background-size: 19px 19px, 27px 27px, 100% 100%;
+      background-position: 0 0, 9px 13px, 0 0;
+    }
+
+    .tex-legal {
+      background-color: #FDF5C9;
+      background-image:
+        linear-gradient(90deg, transparent 40px, rgba(219, 102, 102, 0.35) 40px, rgba(219, 102, 102, 0.35) 41px, transparent 41px, transparent 44px, rgba(219, 102, 102, 0.25) 44px, rgba(219, 102, 102, 0.25) 45px, transparent 45px),
+        repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(114, 165, 206, 0.30) 27px, rgba(114, 165, 206, 0.30) 28px);
+    }
+
+    .tex-chalk {
+      background-color: #2E3A36;
+      background-image:
+        radial-gradient(ellipse at 25% 30%, rgba(255,255,255,0.06), transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(255,255,255,0.05), transparent 50%),
+        radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+    }
+
+    .tex-mint {
+      background-color: #DFECE6;
+      background-image:
+        radial-gradient(rgba(42, 118, 98, 0.22) 1px, transparent 1.1px);
+      background-size: 18px 18px;
+    }
+
+    /* Dark texture helpers for header contrast */
+    .is-dark-tex {
+      color: #F8F7F4;
+    }
+
+    /* ============================================================
+       App Shell & Phone Frame Preview Mode
+       ============================================================ */
+    .viewport-host {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at top, #31363D 0%, #1B1E22 70%);
+      transition: padding 0.25s ease;
+    }
+
+    .viewport-host.phone-mode {
+      padding: 20px 12px;
+      align-items: center;
+    }
+
+    .app-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--sp-canvas);
+      transition: width 0.28s ease, height 0.28s ease, border-radius 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .viewport-host.phone-mode .app-shell {
+      width: 400px;
+      max-width: 100%;
+      height: min(790px, calc(100vh - 40px));
+      border-radius: 28px;
+      border: 10px solid #16181B;
+      box-shadow:
+        0 0 0 2px #3C4047,
+        0 24px 60px rgba(0, 0, 0, 0.58),
+        inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .phone-notch-bar {
+      display: none;
+      height: 20px;
+      background: #141618;
+      color: #A9B1BA;
+      font-size: 11px;
+      padding: 0 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+      border-bottom: 1px solid #0B0C0D;
+    }
+
+    .viewport-host.phone-mode .phone-notch-bar {
+      display: flex;
+    }
+
+    .android-nav-bar {
+      display: none;
+      height: 36px;
+      background: #111315;
+      color: #9CA3AB;
+      align-items: center;
+      justify-content: space-around;
+      flex-shrink: 0;
+      border-top: 1px solid #262A2E;
+    }
+
+    .viewport-host.phone-mode .android-nav-bar {
+      display: flex;
+    }
+
+    .android-nav-btn {
+      background: transparent;
+      border: 0;
+      color: #B4BBC4;
+      padding: 6px 20px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .android-nav-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #FFF;
+    }
+
+    /* ============================================================
+       Top Charcoal Action Bar (Springpad 4.5.7 Signature)
+       ============================================================ */
+    .topbar {
+      height: var(--topbar-h);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 6px;
+      background: linear-gradient(180deg, var(--sp-bar-hi) 0%, var(--sp-bar-mid) 48%, var(--sp-bar-lo) 100%);
+      border-bottom: 1px solid var(--sp-bar-border);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.11),
+        0 2px 5px rgba(0, 0, 0, 0.26);
+      position: relative;
+      z-index: 40;
+      gap: 6px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bar-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #E2E6EA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .bar-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-icon-btn:active {
+      background: rgba(0, 0, 0, 0.25);
+      transform: translateY(1px);
+    }
+
+    .bar-icon-btn.active {
+      background: rgba(0, 0, 0, 0.30);
+      border-color: rgba(0, 0, 0, 0.45);
+      color: #FAD43A;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 0;
+      color: #FFFFFF;
+      padding: 4px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .brand-wordmark {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.45);
+    }
+
+    .brand-ver {
+      font-size: 11px;
+      color: #F4C430;
+      background: rgba(244, 196, 48, 0.14);
+      border: 1px solid rgba(244, 196, 48, 0.28);
+      padding: 0 4px;
+      border-radius: 2px;
+      font-weight: 600;
+      line-height: 16px;
+    }
+
+    .top-tabs {
+      display: flex;
+      align-items: stretch;
+      height: var(--topbar-h);
+      margin-left: 8px;
+      gap: 2px;
+    }
+
+    .top-tab {
+      position: relative;
+      background: transparent;
+      border: 0;
+      color: #BDC4CC;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.45);
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+
+    .top-tab:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .top-tab.active {
+      color: #FFFFFF;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .top-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #F5BE24, #FFD95A, #F5BE24);
+      box-shadow: 0 -1px 4px rgba(245, 190, 36, 0.45);
+    }
+
+    /* Compact View Switcher Dropdown (used on narrow screens & phone frame) */
+    .mobile-view-select {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 3px;
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 5px 8px;
+      max-width: 155px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-view-select span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Iconic Large Golden-Yellow "+" Quick-Add Button */
+    .yellow-plus-btn {
+      width: 38px;
+      height: 36px;
+      border-radius: 3px;
+      border: 1px solid var(--sp-yellow-border);
+      background: linear-gradient(180deg, var(--sp-yellow-hi) 0%, var(--sp-yellow) 52%, var(--sp-yellow-lo) 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        0 1px 3px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 -1px 0 rgba(145, 86, 0, 0.55);
+      transition: filter 0.12s ease, transform 0.08s ease;
+    }
+
+    .yellow-plus-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .yellow-plus-btn:active {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, #E29B12 0%, #F2B520 100%);
+      box-shadow: inset 0 2px 4px rgba(120, 65, 0, 0.32);
+    }
+
+    /* Expandable Search Bar Overlay inside Topbar */
+    .topbar-search {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      max-width: 440px;
+      margin-left: auto;
+    }
+
+    .topbar.searching .topbar-search {
+      display: flex;
+    }
+
+    .topbar.searching .top-tabs,
+    .topbar.searching .brand-wordmark,
+    .topbar.searching .brand-ver,
+    .topbar.searching .mobile-view-select {
+      display: none !important;
+    }
+
+    .topbar-search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 3px;
+      border: 1px solid #16191D;
+      background: #1E2226;
+      color: #F4F5F6;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.45);
+      outline: none;
+      font-size: 13px;
+    }
+
+    .topbar-search-input:focus {
+      border-color: var(--sp-yellow);
+    }
+
+    /* ============================================================
+       Body Split: Dark Sliding Left Sidebar + Main Canvas
+       ============================================================ */
+    .workspace-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 12, 15, 0.52);
+      z-index: 29;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .sidebar {
+      width: var(--drawer-w);
+      flex-shrink: 0;
+      background-color: var(--sp-drawer-bg);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+        linear-gradient(180deg, #2E3238 0%, #262A2F 100%);
+      border-right: 1px solid var(--sp-drawer-border);
+      box-shadow: inset -6px 0 12px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      color: var(--sp-drawer-text);
+      overflow: hidden;
+      z-index: 30;
+      transition: transform 0.22s ease, margin-left 0.22s ease;
+    }
+
+    .sidebar.collapsed {
+      margin-left: calc(-1 * var(--drawer-w));
+    }
+
+    .drawer-search-wrap {
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid #1E2125;
+      background: #23272B;
+    }
+
+    .drawer-search {
+      position: relative;
+    }
+
+    .drawer-search input {
+      width: 100%;
+      height: 30px;
+      padding: 0 28px 0 28px;
+      border-radius: 3px;
+      border: 1px solid #171A1E;
+      background: #1B1E22;
+      color: #ECEFF2;
+      font-size: 12px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.45);
+      outline: none;
+    }
+
+    .drawer-search input::placeholder {
+      color: #77808A;
+    }
+
+    .drawer-search input:focus {
+      border-color: #D89D16;
+    }
+
+    .drawer-search .ds-icon {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7D8590;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .drawer-search .ds-clear {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: #8C949E;
+      font-size: 14px;
+      padding: 2px 5px;
+      display: none;
+    }
+
+    .drawer-search .ds-clear.show {
+      display: block;
+    }
+
+    .drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 0 12px;
+    }
+
+    .drawer-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .drawer-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.14);
+      border-radius: 3px;
+    }
+
+    .drawer-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #7E8792;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+    }
+
+    .drawer-mini-add {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #F4C430;
+      font-size: 12px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .drawer-mini-add:hover {
+      background: rgba(244, 196, 48, 0.16);
+    }
+
+    .drawer-item {
+      width: 100%;
+      border: 0;
+      border-left: 3px solid transparent;
+      background: transparent;
+      color: #CFD4DA;
+      padding: 8px 12px 8px 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      font-size: 13px;
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    .drawer-item:hover {
+      background: rgba(255, 255, 255, 0.055);
+      color: #FFFFFF;
+    }
+
+    .drawer-item.active {
+      background: var(--sp-drawer-active);
+      border-left-color: var(--sp-yellow);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,0.28), inset 0 -1px 0 rgba(255,255,255,0.04);
+    }
+
+    .drawer-item .di-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .drawer-item .di-count {
+      font-size: 11px;
+      color: #9AA2AC;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 1px 6px;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .drawer-item.active .di-count {
+      background: rgba(242, 178, 27, 0.18);
+      border-color: rgba(242, 178, 27, 0.35);
+      color: #FBD965;
+    }
+
+    .nb-swatch-mini {
+      width: 14px;
+      height: 16px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-left: 4px solid rgba(0,0,0,0.30);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      margin: 6px 12px;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.45), transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid #1C1F23;
+      background: #22252A;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-footer-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .drawer-foot-btn {
+      flex: 1;
+      padding: 5px 7px;
+      font-size: 11px;
+      border-radius: 2px;
+      border: 1px solid #171A1D;
+      background: linear-gradient(180deg, #3A3F46 0%, #2C3036 100%);
+      color: #D2D7DC;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .drawer-foot-btn:hover {
+      background: linear-gradient(180deg, #434952 0%, #33383F 100%);
+      color: #FFFFFF;
+    }
+
+    .drawer-foot-note {
+      font-size: 11px;
+      color: #7D8590;
+      text-align: center;
+    }
+
+    /* ============================================================
+       Main Content Area
+       ============================================================ */
+    .main-pane {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Secondary Toolbar (Scope Slider + View Mode Switcher) */
+    .subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, var(--sp-toolbar-hi) 0%, var(--sp-toolbar-lo) 100%);
+      border-bottom: 1px solid var(--sp-toolbar-border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 1px 2px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    .scope-group {
+      display: inline-flex;
+      border: 1px solid #BEB9AD;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #DEDAD0;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.10);
+    }
+
+    .scope-btn {
+      border: 0;
+      border-right: 1px solid #C6C1B5;
+      background: linear-gradient(180deg, #F6F4EE 0%, #E3DFD6 100%);
+      color: #55595E;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.1s ease;
+    }
+
+    .scope-btn:last-child {
+      border-right: 0;
+    }
+
+    .scope-btn:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #ECE9E1 100%);
+      color: #2A2C2E;
+    }
+
+    .scope-btn.active {
+      background: linear-gradient(180deg, #545A62 0%, #3E434A 100%);
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.45);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.32);
+    }
+
+    .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      border: 1px solid #BEB9AD;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #E2DED5;
+    }
+
+    .view-btn {
+      border: 0;
+      border-right: 1px solid #C9C4B8;
+      background: linear-gradient(180deg, #F9F7F2 0%, #E6E3DA 100%);
+      color: #5B5F64;
+      padding: 5px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .view-btn:last-child {
+      border-right: 0;
+    }
+
+    .view-btn.active {
+      background: linear-gradient(180deg, #F7CB38 0%, #E4A212 100%);
+      color: #3E2700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.52);
+    }
+
+    .filter-pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--sp-ink-2);
+    }
+
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFF4CC;
+      border: 1px solid #DFB94C;
+      color: #6B4700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .active-filter-chip button {
+      background: transparent;
+      border: 0;
+      color: #8A5C00;
+      padding: 0 2px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* Notebook Banner Header (when inside a notebook) */
+    .nb-banner {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 2px 5px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 16;
+    }
+
+    .nb-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nb-back-btn {
+      border: 1px solid rgba(0,0,0,0.22);
+      background: rgba(255,255,255,0.78);
+      color: #2D3033;
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .nb-back-btn:hover {
+      background: #FFFFFF;
+    }
+
+    .nb-banner-info {
+      min-width: 0;
+    }
+
+    .nb-banner-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nb-banner-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .nb-banner-meta {
+      font-size: 12px;
+      opacity: 0.86;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nb-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nb-tool-btn {
+      border: 1px solid rgba(0,0,0,0.22);
+      background: rgba(255,255,255,0.86);
+      color: #2B2E31;
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+    }
+
+    .nb-tool-btn:hover {
+      background: #FFFFFF;
+    }
+
+    .nb-tool-btn.primary {
+      background: linear-gradient(180deg, var(--sp-yellow-hi), var(--sp-yellow-lo));
+      border-color: var(--sp-yellow-border);
+      color: #3E2600;
+    }
+
+    /* Scrollable Canvas */
+    .canvas-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px;
+      position: relative;
+    }
+
+    .canvas-scroll::-webkit-scrollbar {
+      width: 9px;
+    }
+
+    .canvas-scroll::-webkit-scrollbar-thumb {
+      background: rgba(50, 45, 36, 0.24);
+      border-radius: 5px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* ============================================================
+       Stats Strip (Springpad 4.0 Profile Summary Bar)
+       ============================================================ */
+    .stats-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--sp-card-border);
+      border-bottom: 2px solid var(--sp-card-bottom);
+      border-radius: var(--radius-crisp);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 2px;
+    }
+
+    .stat-item:hover {
+      background: rgba(242, 178, 27, 0.14);
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 700;
+      color: #26292D;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #6B7075;
+    }
+
+    .stats-hint {
+      margin-left: auto;
+      font-size: 12px;
+      color: #7A7E82;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ============================================================
+       Masonry / Card Grid View (Authentic Springpad Visual Cards)
+       ============================================================ */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .spring-card {
+      background: var(--sp-card-bg);
+      border: 1px solid var(--sp-card-border);
+      border-bottom: 2px solid var(--sp-card-bottom);
+      border-radius: var(--radius-crisp);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+
+    .spring-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Note card classic yellow-pad flavor */
+    .spring-card.type-note {
+      background: linear-gradient(180deg, #FFFCE6 0%, #FFFBE0 100%);
+      border-color: #DFD297;
+      border-bottom-color: #C9B76B;
+    }
+
+    .spring-card.type-note .card-body-text {
+      background-image: repeating-linear-gradient(180deg, transparent 0, transparent 21px, rgba(188, 173, 120, 0.22) 21px, rgba(188, 173, 120, 0.22) 22px);
+      line-height: 22px;
+    }
+
+    .card-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.2);
+    }
+
+    .card-ribbon-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-ribbon-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .card-media {
+      width: 100%;
+      height: 126px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      background: #F4F2EC;
+    }
+
+    .card-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-media-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(28, 31, 35, 0.82);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(2px);
+    }
+
+    .card-content {
+      padding: 10px 11px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #242629;
+      flex: 1;
+    }
+
+    .card-title.done {
+      text-decoration: line-through;
+      color: #8A8E94;
+    }
+
+    .card-body-text {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #4E5156;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-subinfo {
+      font-size: 12px;
+      color: #6B7076;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid #C6C1B5;
+      background: linear-gradient(180deg, #FFFFFF, #EEEDE8);
+      color: #4A4E52;
+      transition: all 0.12s ease;
+    }
+
+    .status-toggle-pill.done {
+      background: linear-gradient(180deg, #5BB66F, #3E9352);
+      border-color: #2D753E;
+      color: #FFFFFF;
+    }
+
+    .card-checklist {
+      list-style: none;
+      margin: 2px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #36393D;
+      padding: 2px 3px;
+      border-radius: 2px;
+    }
+
+    .card-check-item:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .sp-checkbox {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      border: 1px solid #9FA4AA;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #FFFFFF, #EBEAE6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.08);
+    }
+
+    .sp-checkbox.checked {
+      background: linear-gradient(180deg, #3BB29D, #278C7A);
+      border-color: #1F7062;
+    }
+
+    .card-check-text.checked {
+      text-decoration: line-through;
+      color: #8E9298;
+    }
+
+    .check-progress {
+      height: 4px;
+      background: #E7E4DC;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .check-progress > div {
+      height: 100%;
+      background: linear-gradient(90deg, #2A9D8F, #45C4B4);
+      transition: width 0.2s ease;
+    }
+
+    .star-row {
+      color: #E8A617;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-size: 11px;
+      color: #5A5F66;
+      background: #F1EFE9;
+      border: 1px solid #D9D4C8;
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .tag-chip:hover {
+      background: #FFF3C4;
+      border-color: #DFB94C;
+      color: #5A3C00;
+    }
+
+    .card-footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+      background: rgba(247, 245, 240, 0.65);
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #7C8086;
+      gap: 6px;
+    }
+
+    .card-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .card-nb-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: #60646A;
+    }
+
+    .card-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-meta-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-pin-btn {
+      background: transparent;
+      border: 0;
+      color: #888C91;
+      padding: 1px 3px;
+      border-radius: 2px;
+      display: inline-flex;
+    }
+
+    .card-pin-btn:hover, .card-pin-btn.pinned {
+      color: #C73E3E;
+      background: rgba(199, 62, 62, 0.10);
+    }
+
+    .scope-badge {
+      font-size: 10.5px;
+      padding: 0 5px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+
+    /* ============================================================
+       Classic Compact List View (Springpad 2.x/3.x Full View)
+       ============================================================ */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid var(--sp-card-border);
+      border-bottom: 2px solid var(--sp-card-bottom);
+      border-radius: var(--radius-crisp);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-bottom: 1px solid #E8E5DD;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    .list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .list-row:hover {
+      background: #FAF8F2;
+    }
+
+    .list-type-stripe {
+      width: 4px;
+      align-self: stretch;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .list-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #D5D0C5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .list-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .list-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .list-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #242629;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .list-title.done {
+      text-decoration: line-through;
+      color: #8A8E94;
+    }
+
+    .list-snippet {
+      font-size: 12px;
+      color: #6B7076;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .list-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: #7D8187;
+    }
+
+    /* ============================================================
+       Signature Virtual Corkboard / Pinboard View (Board View)
+       ============================================================ */
+    .board-frame {
+      min-height: 540px;
+      position: relative;
+      border: 8px solid #6E4A2C;
+      border-radius: 4px;
+      box-shadow:
+        inset 0 2px 12px rgba(0, 0, 0, 0.35),
+        0 3px 10px rgba(0, 0, 0, 0.18),
+        inset 0 0 0 1px rgba(255, 224, 180, 0.25);
+      overflow: auto;
+      background-clip: padding-box;
+    }
+
+    .board-inner {
+      position: relative;
+      min-width: 780px;
+      min-height: 560px;
+      padding: 20px;
+    }
+
+    .board-hint {
+      position: sticky;
+      top: 8px;
+      left: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 24, 14, 0.72);
+      color: #FBF6EE;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      z-index: 2;
+      pointer-events: none;
+      margin-bottom: 10px;
+    }
+
+    .board-card {
+      position: absolute;
+      width: 230px;
+      box-shadow: 0 4px 12px rgba(26, 18, 8, 0.32), 0 1px 2px rgba(0,0,0,0.22);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transform-origin: 50% 10px;
+      transition: box-shadow 0.14s ease;
+    }
+
+    .board-card:hover {
+      transform: none;
+      z-index: 10 !important;
+      box-shadow: 0 10px 24px rgba(26, 18, 8, 0.38);
+    }
+
+    .board-card.dragging {
+      cursor: grabbing;
+      z-index: 50 !important;
+      box-shadow: 0 16px 34px rgba(26, 18, 8, 0.48);
+    }
+
+    .pushpin {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      z-index: 5;
+      box-shadow:
+        0 3px 4px rgba(0, 0, 0, 0.42),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+    }
+
+    .pushpin::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 5px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+    }
+
+    .board-card .card-media {
+      height: 92px;
+    }
+
+    /* ============================================================
+       My Notebooks View — Authentic Hardcover + 4-Up Collage Tiles
+       ============================================================ */
+    .notebooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .notebook-tile {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #C8C2B5;
+      border-radius: 3px 5px 5px 3px;
+      box-shadow:
+        2px 2px 0 #F4F1EA,
+        3px 3px 0 #C7C1B4,
+        5px 5px 0 #ECE9E0,
+        6px 6px 0 #BEB8AA,
+        0 6px 14px rgba(40, 32, 20, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .notebook-tile:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        2px 2px 0 #F4F1EA,
+        3px 3px 0 #C7C1B4,
+        5px 5px 0 #ECE9E0,
+        6px 6px 0 #BEB8AA,
+        0 11px 22px rgba(40, 32, 20, 0.22);
+    }
+
+    .nb-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      z-index: 3;
+      border-right: 1px solid rgba(0, 0, 0, 0.22);
+      box-shadow: inset -2px 0 3px rgba(0,0,0,0.18), inset 1px 0 0 rgba(255,255,255,0.28);
+    }
+
+    .nb-cover-collage {
+      height: 138px;
+      margin-left: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      padding: 4px;
+      position: relative;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    }
+
+    .nb-collage-cell {
+      border-radius: 1px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4A4D52;
+      padding: 3px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .nb-collage-cell svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nb-collage-cell.empty {
+      background: rgba(255,255,255,0.22);
+      border: 1px dashed rgba(0,0,0,0.14);
+    }
+
+    .nb-info {
+      margin-left: 12px;
+      padding: 10px 11px 9px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nb-title-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .nb-name {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #24262A;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nb-gear-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #7D8288;
+      padding: 2px 5px;
+      border-radius: 2px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .nb-gear-btn:hover {
+      background: #F2EFE8;
+      border-color: #D2CCC0;
+      color: #2D3034;
+    }
+
+    .nb-desc {
+      margin: 0;
+      font-size: 11.5px;
+      color: #6E7278;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 16px;
+    }
+
+    .nb-meta {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid #EEEBE4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #7B7F85;
+    }
+
+    .notebook-add-tile {
+      min-height: 222px;
+      border: 2px dashed #BDB6A7;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #5E6268;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .notebook-add-tile:hover {
+      border-color: var(--sp-yellow-lo);
+      background: rgba(255, 249, 224, 0.72);
+      color: #6B4700;
+    }
+
+    /* Explore Templates Grid */
+    .explore-hero {
+      padding: 16px 18px;
+      border-radius: var(--radius-crisp);
+      background: linear-gradient(135deg, #353B42 0%, #262B31 100%);
+      color: #FFFFFF;
+      border: 1px solid #1C2024;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.16);
+    }
+
+    .explore-hero h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+
+    .explore-hero p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #C7CDD4;
+    }
+
+    .explore-card-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 3px;
+      border: 1px solid var(--sp-yellow-border);
+      background: linear-gradient(180deg, var(--sp-yellow-hi), var(--sp-yellow-lo));
+      color: #3E2600;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    .explore-card-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: rgba(255,255,255,0.72);
+      border: 1px dashed #BFB9AC;
+      border-radius: 4px;
+      color: #63676C;
+    }
+
+    .empty-state h3 {
+      margin: 12px 0 6px;
+      color: #32353A;
+    }
+
+    /* ============================================================
+       Modals: Quick-Add Grid, Spring Detail Editor, Notebook Theme
+       ============================================================ */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 22, 0.58);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #F6F4EE;
+      border: 1px solid #262A2F;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+      animation: popIn 0.14s ease-out;
+    }
+
+    .modal-box.wide {
+      max-width: 620px;
+    }
+
+    .modal-box.compact {
+      max-width: 430px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(-6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 11px 14px;
+      background: linear-gradient(180deg, var(--sp-bar-hi), var(--sp-bar-lo));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #171A1D;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 0;
+      color: #CBD1D7;
+      font-size: 20px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+
+    .modal-close:hover {
+      background: rgba(255,255,255,0.12);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 10px 14px;
+      background: #E8E5DC;
+      border-top: 1px solid #CEC8BB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Quick-Add Icon Grid */
+    .quick-add-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .qa-btn {
+      background: #FFFFFF;
+      border: 1px solid #CFCAC0;
+      border-bottom: 2px solid #BDB7AA;
+      border-radius: 3px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #303338;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.1s ease, border-color 0.1s ease;
+    }
+
+    .qa-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--sp-yellow-lo);
+      background: #FFFCF0;
+    }
+
+    .qa-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    /* Forms */
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #55595F;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 3px;
+      border: 1px solid #C2BCB0;
+      background: #FFFFFF;
+      color: #26282B;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+      outline: none;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: #D89A14;
+      box-shadow: 0 0 0 2px rgba(242, 178, 27, 0.22);
+    }
+
+    .form-textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .nb-chip-select {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nb-select-chip {
+      border: 1px solid #C8C2B5;
+      background: #FFFFFF;
+      padding: 4px 9px;
+      border-radius: 3px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #484C51;
+    }
+
+    .nb-select-chip.selected {
+      background: #FFF3C4;
+      border-color: #D89F18;
+      color: #4D3200;
+      font-weight: 700;
+    }
+
+    /* Checklist editor inside detail modal */
+    .cl-edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cl-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cl-edit-row input[type="text"] {
+      flex: 1;
+      padding: 5px 8px;
+      border: 1px solid #C8C2B5;
+      border-radius: 2px;
+      background: #FFFFFF;
+    }
+
+    .cl-del-btn {
+      background: transparent;
+      border: 1px solid #D5CEC2;
+      border-radius: 2px;
+      color: #8A4B4B;
+      padding: 4px 7px;
+      font-size: 12px;
+    }
+
+    .cl-del-btn:hover {
+      background: #FCEAEA;
+    }
+
+    /* Comments section (Springpad Signature) */
+    .comments-box {
+      border-top: 1px solid #D4CFC3;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comment-item {
+      background: #FFFFFF;
+      border: 1px solid #DDD8CC;
+      border-radius: 3px;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .comment-meta {
+      font-size: 11px;
+      color: #80848A;
+      margin-bottom: 2px;
+    }
+
+    .comment-add-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 6px 13px;
+      border-radius: 3px;
+      border: 1px solid #BEB8AB;
+      background: linear-gradient(180deg, #FFFFFF, #E6E3DA);
+      color: #303338;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 1px 1px rgba(0,0,0,0.06);
+    }
+
+    .btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .btn-primary {
+      border-color: var(--sp-yellow-border);
+      background: linear-gradient(180deg, var(--sp-yellow-hi), var(--sp-yellow-lo));
+      color: #3D2500;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 1px 2px rgba(0,0,0,0.16);
+    }
+
+    .btn-danger {
+      border-color: #9E3434;
+      background: linear-gradient(180deg, #E25E5E, #C44040);
+      color: #FFFFFF;
+    }
+
+    /* Texture Swatch Picker Grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .theme-swatch-btn {
+      border: 2px solid #C6C0B4;
+      border-radius: 3px;
+      padding: 0;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .theme-swatch-btn.selected {
+      border-color: #E09C10;
+      box-shadow: 0 0 0 2px rgba(242, 178, 27, 0.35);
+    }
+
+    .theme-swatch-preview {
+      height: 36px;
+      border-left: 8px solid rgba(0,0,0,0.22);
+    }
+
+    .theme-swatch-name {
+      font-size: 10.5px;
+      padding: 3px 2px;
+      text-align: center;
+      color: #3D4044;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Detail modal banner preview */
+    .detail-banner-preview {
+      height: 112px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid #C9C3B6;
+    }
+
+    .detail-banner-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(34, 38, 43, 0.94);
+      color: #FFFFFF;
+      border: 1px solid #0F1215;
+      border-left: 4px solid var(--sp-yellow);
+      padding: 8px 16px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================================
+       Responsive Breakpoints (+ Phone Mode Parity)
+       ============================================================ */
+    @media (max-width: 820px) {
+      .sidebar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        margin-left: 0 !important;
+        transform: translateX(-100%);
+      }
+      .sidebar.open-mobile {
+        transform: translateX(0);
+        box-shadow: 6px 0 24px rgba(0,0,0,0.45);
+      }
+      .top-tabs {
+        display: none;
+      }
+      .mobile-view-select {
+        display: inline-flex;
+      }
+      .hide-narrow {
+        display: none !important;
+      }
+      .stats-hint {
+        display: none;
+      }
+    }
+
+    /* When Phone Frame preview is active on Desktop */
+    .viewport-host.phone-mode .sidebar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      margin-left: 0 !important;
+      transform: translateX(-100%);
+    }
+    .viewport-host.phone-mode .sidebar.open-mobile {
+      transform: translateX(0);
+      box-shadow: 6px 0 24px rgba(0,0,0,0.48);
+    }
+    .viewport-host.phone-mode .top-tabs {
+      display: none;
+    }
+    .viewport-host.phone-mode .mobile-view-select {
+      display: inline-flex;
+    }
+    .viewport-host.phone-mode .brand-ver,
+    .viewport-host.phone-mode .stats-hint {
+      display: none;
+    }
+    .viewport-host.phone-mode .card-grid {
+      grid-template-columns: 1fr;
+    }
+    .viewport-host.phone-mode .notebooks-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .viewport-host.phone-mode .nb-cover-collage {
+      height: 100px;
+    }
+    .viewport-host.phone-mode .canvas-scroll {
+      padding: 12px;
+    }
+    .viewport-host.phone-mode .view-btn span {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .theme-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .quick-add-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .notebooks-grid {
+        grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+        gap: 12px;
+      }
+      .view-btn span {
+        display: none;
+      }
+      .scope-btn {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="viewportHost" class="viewport-host">
+  <div id="appShell" class="app-shell">
+    <!-- Decorative Android 4.x Status Bar (Phone Frame Mode) -->
+    <div class="phone-notch-bar">
+      <span>Wi-Fi · Springpad 4.5.7</span>
+      <span id="phoneClock">12:20</span>
+    </div>
+
+    <!-- Iconic Springpad 4.5 Dark Charcoal Action Bar -->
+    <header id="topbar" class="topbar">
+      <div class="topbar-left">
+        <button id="btnDrawer" class="bar-icon-btn" title="開啟側邊選單" aria-label="開啟側邊選單">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6.5" x2="20" y2="6.5"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17.5" x2="20" y2="17.5"/>
+          </svg>
+        </button>
+
+        <button id="btnBrandHome" class="brand-btn" title="回到首頁 Springs">
+          <!-- Faithful SVG recreation of the attached Springpad golden notebook logo -->
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="spCoverGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FCE048"/>
+                <stop offset="55%" stop-color="#F3B822"/>
+                <stop offset="100%" stop-color="#E49613"/>
+              </linearGradient>
+              <linearGradient id="spSpineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#CD7409"/>
+                <stop offset="70%" stop-color="#E89A17"/>
+                <stop offset="100%" stop-color="#F6BA32"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="13" fill="#FFFFFF" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+            <rect x="7" y="6" width="50" height="52" rx="7" fill="url(#spCoverGrad)"/>
+            <path d="M14 6h3v52h-3a7 7 0 0 1-7-7V13a7 7 0 0 1 7-7z" fill="url(#spSpineGrad)"/>
+            <rect x="17" y="6" width="2" height="52" fill="rgba(255,255,255,0.45)"/>
+            <!-- Signature Springpad white corner & up-right arrow -->
+            <path d="M27 18h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2h-9v-9a2 2 0 0 0-2-2h-9v-11a2 2 0 0 1 2-2z" fill="#FFFFFF"/>
+            <path d="M23.5 41.5L35 30m0 0h-8m8 0v8" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-wordmark">Springpad</span>
+          <span class="brand-ver">4.5</span>
+        </button>
+
+        <nav class="top-tabs" aria-label="主要檢視">
+          <button class="top-tab active" data-tab="home" id="tabHome">
+            <span data-i18n="tabSprings">全部筆記</span>
+          </button>
+          <button class="top-tab" data-tab="notebooks" id="tabNotebooks">
+            <span data-i18n="tabNotebooks">我的筆記本</span>
+          </button>
+          <button class="top-tab" data-tab="explore" id="tabExplore">
+            <span data-i18n="tabExplore">探索範本</span>
+          </button>
+        </nav>
+
+        <button id="mobileViewSelect" class="mobile-view-select" title="切換檢視">
+          <span id="mobileViewTitle">全部筆記</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+        </button>
+      </div>
+
+      <div class="topbar-search">
+        <input id="topSearchInput" class="topbar-search-input" type="search" placeholder="搜尋標題、內容、標籤..." />
+        <button id="btnCloseSearch" class="bar-icon-btn" title="關閉搜尋">✕</button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnTopSearch" class="bar-icon-btn" title="搜尋" aria-label="搜尋">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+        </button>
+
+        <button id="btnPhoneToggle" class="bar-icon-btn hide-narrow" title="切換 Android 手機外框預覽" aria-label="切換手機預覽">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2.5" width="12" height="19" rx="2"/>
+            <line x1="10" y1="18.2" x2="14" y2="18.2"/>
+          </svg>
+        </button>
+
+        <!-- Iconic Large Yellow "+" Quick-Add Button -->
+        <button id="btnQuickAdd" class="yellow-plus-btn" title="快速新增 (Quick Add)" aria-label="快速新增">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Area -->
+    <div class="workspace-body">
+      <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+      <!-- Dark Charcoal Left Sidebar / Navigation Drawer -->
+      <aside id="sidebar" class="sidebar" aria-label="側邊導覽列">
+        <div class="drawer-search-wrap">
+          <div class="drawer-search">
+            <span class="ds-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+              </svg>
+            </span>
+            <input id="drawerSearchInput" type="text" placeholder="搜尋我的筆記..." />
+            <button id="drawerSearchClear" class="ds-clear" title="清除">×</button>
+          </div>
+        </div>
+
+        <div class="drawer-scroll">
+          <button class="drawer-item" data-nav="home">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span class="di-label" data-i18n="navHome">首頁（全部 Springs）</span>
+            <span class="di-count" id="cntAll">0</span>
+          </button>
+          <button class="drawer-item" data-nav="notebooks">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h14a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z"/><line x1="8" y1="4" x2="8" y2="20"/></svg>
+            <span class="di-label" data-i18n="navNotebooks">我的筆記本</span>
+            <span class="di-count" id="cntNotebooks">0</span>
+          </button>
+          <button class="drawer-item" data-nav="unfiled">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 13h5l2 3h4l2-3h5"/></svg>
+            <span class="di-label" data-i18n="navUnfiled">未分類</span>
+            <span class="di-count" id="cntUnfiled">0</span>
+          </button>
+          <button class="drawer-item" data-nav="explore">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14 14 7.8 16.2 10 10 16.2 7.8"/></svg>
+            <span class="di-label" data-i18n="navExplore">探索範本</span>
+          </button>
+
+          <div class="drawer-divider"></div>
+          <div class="drawer-section-label">
+            <span data-i18n="secActivities">活動分類</span>
+          </div>
+          <button class="drawer-item" data-activity="watch">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#85A0E8" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="#85A0E8"/></svg>
+            <span class="di-label" data-i18n="actWatch">觀看 (電影)</span>
+            <span class="di-count" id="cntWatch">0</span>
+          </button>
+          <button class="drawer-item" data-activity="cook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F08A4B" stroke-width="2"><path d="M12 3a6 6 0 0 0-6 6v3h12V9a6 6 0 0 0-6-6z"/><line x1="4" y1="15" x2="20" y2="15"/><path d="M6 15v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/></svg>
+            <span class="di-label" data-i18n="actCook">料理 (食譜)</span>
+            <span class="di-count" id="cntCook">0</span>
+          </button>
+          <button class="drawer-item" data-activity="read">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C592DB" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="di-label" data-i18n="actRead">閱讀 (書與書籤)</span>
+            <span class="di-count" id="cntRead">0</span>
+          </button>
+          <button class="drawer-item" data-activity="shop">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#68A9E0" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="di-label" data-i18n="actShop">購物 (商品清單)</span>
+            <span class="di-count" id="cntShop">0</span>
+          </button>
+          <button class="drawer-item" data-activity="tasks">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#62D1C2" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7 12 10.5 15.5 17 8.5"/></svg>
+            <span class="di-label" data-i18n="actTasks">待辦與清單</span>
+            <span class="di-count" id="cntTasks">0</span>
+          </button>
+
+          <div class="drawer-divider"></div>
+          <div class="drawer-section-label">
+            <span data-i18n="secNotebooks">筆記本清單</span>
+            <button id="btnDrawerNewNb" class="drawer-mini-add" title="新增筆記本">+</button>
+          </div>
+          <div id="drawerNotebooksList"></div>
+        </div>
+
+        <div class="drawer-footer">
+          <div class="drawer-footer-row">
+            <button id="btnLangToggle" class="drawer-foot-btn">繁 / EN</button>
+            <button id="btnExportJson" class="drawer-foot-btn" data-i18n="btnExport">匯出 JSON</button>
+            <button id="btnResetDemo" class="drawer-foot-btn" data-i18n="btnReset">重設範例</button>
+          </div>
+          <div class="drawer-footer-row">
+            <button id="btnImportJson" class="drawer-foot-btn" data-i18n="btnImport">匯入 JSON</button>
+            <input id="importFileInput" type="file" accept="application/json,.json" style="display:none;" />
+          </div>
+          <div class="drawer-foot-note" data-i18n="footerNote">資料自動儲存在本機瀏覽器</div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Pane -->
+      <main class="main-pane">
+        <!-- Dynamic Notebook Header (only shown when viewing inside a notebook) -->
+        <div id="nbBanner" class="nb-banner" style="display:none;"></div>
+
+        <!-- Secondary Toolbar (Scope Slider & View Mode Switcher) -->
+        <div id="subbar" class="subbar">
+          <div id="scopeGroup" class="scope-group" role="tablist" aria-label="內容範圍">
+            <button class="scope-btn active" data-scope="all" data-i18n="scopeAll">全部</button>
+            <button class="scope-btn" data-scope="me" data-i18n="scopeMe">僅限自己</button>
+            <button class="scope-btn" data-scope="collab" data-i18n="scopeCollab">協作</button>
+            <button class="scope-btn" data-scope="following" data-i18n="scopeFollow">追蹤</button>
+          </div>
+
+          <div id="filterPillBar" class="filter-pill-bar"></div>
+
+          <div class="subbar-right">
+            <div id="viewSwitcher" class="view-switcher" role="group" aria-label="檢視模式">
+              <button class="view-btn active" data-view="grid" title="卡片檢視">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+                <span data-i18n="viewGrid">卡片</span>
+              </button>
+              <button class="view-btn" data-view="list" title="清單檢視">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="3" rx="1"/><rect x="3" y="10.5" width="18" height="3" rx="1"/><rect x="3" y="17" width="18" height="3" rx="1"/></svg>
+                <span data-i18n="viewList">清單</span>
+              </button>
+              <button class="view-btn" data-view="board" title="軟木塞看板 (可拖曳)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.5" fill="currentColor"/><circle cx="15.5" cy="14" r="1.5" fill="currentColor"/></svg>
+                <span data-i18n="viewBoard">看板</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrollable Main Content -->
+        <div id="canvasScroll" class="canvas-scroll tex-paper">
+          <div id="mainContent"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Decorative Android 4.x Soft Nav Bar (Phone Frame Mode) -->
+    <div class="android-nav-bar">
+      <button id="andBack" class="android-nav-btn" title="返回">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="16 5 6 12 16 19 16 5"/></svg>
+      </button>
+      <button id="andHome" class="android-nav-btn" title="首頁">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+      </button>
+      <button id="andRecent" class="android-nav-btn" title="我的筆記本">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="6" width="16" height="12" rx="1"/><line x1="8" y1="3" x2="20" y2="3"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     Modal 1: Yellow "+" Quick-Add Picker
+     ============================================================ -->
+<div id="quickAddModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="快速新增">
+  <div class="modal-box compact">
+    <div class="modal-header">
+      <h3 class="modal-title" data-i18n="qaTitle">快速新增 Spring</h3>
+      <button class="modal-close" data-close="quickAddModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="quickAddGrid" class="quick-add-grid"></div>
+      <div style="border-top:1px solid #D8D3C6; padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px;color:#6A6E74;" data-i18n="qaNbHint">想建立新的主題收藏？</span>
+        <button id="btnQaNewNotebook" class="btn btn-primary" data-i18n="qaNewNb">+ 新筆記本</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     Modal 2: Spring Detail / Create / Edit Sheet
+     ============================================================ -->
+<div id="springModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="編輯筆記">
+  <div class="modal-box wide">
+    <div class="modal-header">
+      <h3 class="modal-title" id="springModalTitle">筆記詳情</h3>
+      <button class="modal-close" data-close="springModal">×</button>
+    </div>
+    <div class="modal-body" id="springModalBody"></div>
+    <div class="modal-footer">
+      <div style="display:flex; gap:6px;">
+        <button id="btnDeleteSpring" class="btn btn-danger" data-i18n="btnDelete">刪除</button>
+        <button id="btnTogglePinSpring" class="btn" data-i18n="btnPin">釘選到看板</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn" data-close="springModal" data-i18n="btnCancel">取消</button>
+        <button id="btnSaveSpring" class="btn btn-primary" data-i18n="btnSave">儲存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     Modal 3: Notebook Create / Theme Customizer
+     ============================================================ -->
+<div id="notebookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="筆記本設定">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="nbModalTitle">新增筆記本</h3>
+      <button class="modal-close" data-close="notebookModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label" data-i18n="lblNbName">筆記本名稱</label>
+        <input id="nbInputName" class="form-input" type="text" placeholder="例如：週末露營計畫" />
+      </div>
+      <div class="form-row">
+        <label class="form-label" data-i18n="lblNbDesc">簡短描述</label>
+        <input id="nbInputDesc" class="form-input" type="text" placeholder="記錄這本筆記本的主題..." />
+      </div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label" data-i18n="lblNbPrivacy">隱私權限</label>
+          <select id="nbInputPrivacy" class="form-select">
+            <option value="private">私人 (Private)</option>
+            <option value="collab">共同協作 (Shared)</option>
+            <option value="public">公開 (Public)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label" data-i18n="lblNbSpine">書背色條</label>
+          <input id="nbInputSpine" class="form-input" type="color" style="height:35px;padding:3px;" value="#D98212" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label" data-i18n="lblNbTheme">經典紙質 / 材質背景（Springpad 招牌功能！）</label>
+        <div id="nbThemeGrid" class="theme-grid"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button id="btnDeleteNotebook" class="btn btn-danger" style="display:none;" data-i18n="btnDeleteNb">刪除筆記本</button>
+      <div style="margin-left:auto; display:flex; gap:6px;">
+        <button class="btn" data-close="notebookModal" data-i18n="btnCancel">取消</button>
+        <button id="btnSaveNotebook" class="btn btn-primary" data-i18n="btnSaveNb">儲存筆記本</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal-backdrop" style="z-index:120;" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-box compact">
+    <div class="modal-header">
+      <h3 class="modal-title" id="confirmTitle">確認操作</h3>
+      <button class="modal-close" data-close="confirmModal" aria-label="關閉">×</button>
+    </div>
+    <div class="modal-body"><p id="confirmMessage" style="margin:0;font-size:14px;line-height:1.6;"></p></div>
+    <div class="modal-footer">
+      <div style="margin-left:auto; display:flex; gap:6px;">
+        <button class="btn" data-close="confirmModal" id="btnConfirmCancel">取消</button>
+        <button class="btn btn-danger" id="btnConfirmOk">確定</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'springpad_classic_v45_data';
+
+  // ---------- Classic Springpad Themes / Textures ----------
+  const THEMES = {
+    paper: { zh: '暖灰紙', en: 'Paper', cls: 'tex-paper', dark: false, spine: '#D98212', bannerBg: '#F4F1EA', bannerText: '#2A2C30' },
+    cork:  { zh: '軟木塞', en: 'Cork', cls: 'tex-cork', dark: true, spine: '#8A5628', bannerBg: '#7A4F2A', bannerText: '#FFF8EE' },
+    graph: { zh: '方格紙', en: 'Grid', cls: 'tex-graph', dark: false, spine: '#3B7EA1', bannerBg: '#E6F0F5', bannerText: '#234052' },
+    linen: { zh: '亞麻布', en: 'Linen', cls: 'tex-linen', dark: false, spine: '#8C7A62', bannerBg: '#DFD8CA', bannerText: '#3A3228' },
+    denim: { zh: '牛仔布', en: 'Denim', cls: 'tex-denim', dark: true, spine: '#2F4660', bannerBg: '#334C68', bannerText: '#F5F8FC' },
+    wood:  { zh: '溫潤木', en: 'Wood', cls: 'tex-wood', dark: true, spine: '#5B3A1E', bannerBg: '#634124', bannerText: '#FFF5E8' },
+    kraft: { zh: '牛皮紙', en: 'Kraft', cls: 'tex-kraft', dark: false, spine: '#9A6F37', bannerBg: '#CBB187', bannerText: '#3B2B14' },
+    legal: { zh: '黃便條', en: 'Legal Pad', cls: 'tex-legal', dark: false, spine: '#E2A418', bannerBg: '#F9EAA2', bannerText: '#493600' },
+    chalk: { zh: '黑板綠', en: 'Chalk', cls: 'tex-chalk', dark: true, spine: '#202926', bannerBg: '#242F2B', bannerText: '#F0F5F2' },
+    mint:  { zh: '薄荷點', en: 'Mint', cls: 'tex-mint', dark: false, spine: '#2E8770', bannerBg: '#CDE3DA', bannerText: '#1F4B3E' }
+  };
+
+  // ---------- Classic Springpad Content Types ----------
+  const TYPES = {
+    note:      { zh: '筆記', en: 'Note', color: '#E5A514', activity: null, statusTodo: '重要', statusDone: '已歸檔' },
+    checklist: { zh: '清單', en: 'Checklist', color: '#2A9D8F', activity: 'tasks', statusTodo: '進行中', statusDone: '已完成' },
+    task:      { zh: '待辦', en: 'Task', color: '#CF4646', activity: 'tasks', statusTodo: '未完成', statusDone: '已完成' },
+    recipe:    { zh: '食譜', en: 'Recipe', color: '#E06D2B', activity: 'cook', statusTodo: '想做這道菜', statusDone: '已料理過' },
+    movie:     { zh: '電影', en: 'Movie', color: '#4E63A6', activity: 'watch', statusTodo: '想看', statusDone: '已看過' },
+    book:      { zh: '書籍', en: 'Book', color: '#7A4B8C', activity: 'read', statusTodo: '想讀', statusDone: '已讀完' },
+    place:     { zh: '地點', en: 'Place', color: '#489458', activity: null, statusTodo: '想去', statusDone: '去過了' },
+    product:   { zh: '商品', en: 'Product', color: '#3879B0', activity: 'shop', statusTodo: '考慮中', statusDone: '已入手' },
+    bookmark:  { zh: '書籤', en: 'Bookmark', color: '#5A6470', activity: 'read', statusTodo: '稍後閱讀', statusDone: '已閱讀' }
+  };
+
+  const I18N = {
+    zh: {
+      tabSprings: '全部筆記', tabNotebooks: '我的筆記本', tabExplore: '探索範本',
+      navHome: '首頁（全部 Springs）', navNotebooks: '我的筆記本', navUnfiled: '未分類', navExplore: '探索範本',
+      secActivities: '活動分類', secNotebooks: '筆記本清單',
+      actWatch: '觀看 (電影)', actCook: '料理 (食譜)', actRead: '閱讀 (書與書籤)', actShop: '購物 (商品清單)', actTasks: '待辦與清單',
+      btnExport: '匯出 JSON', btnImport: '匯入 JSON', btnReset: '重設範例', footerNote: '資料自動儲存在本機瀏覽器',
+      scopeAll: '全部', scopeMe: '僅限自己', scopeCollab: '協作', scopeFollow: '追蹤',
+      viewGrid: '卡片', viewList: '清單', viewBoard: '看板',
+      qaTitle: '快速新增 Spring', qaNbHint: '想建立新的主題收藏？', qaNewNb: '+ 新筆記本',
+      btnDelete: '刪除', btnPin: '釘選看板', btnUnpin: '取消釘選', btnCancel: '取消', btnSave: '儲存',
+      lblNbName: '筆記本名稱', lblNbDesc: '簡短描述', lblNbPrivacy: '隱私權限', lblNbSpine: '書背色條', lblNbTheme: '經典紙質 / 材質背景',
+      btnDeleteNb: '刪除筆記本', btnSaveNb: '儲存筆記本',
+      statSprings: '則 Springs', statNotebooks: '本筆記本', statUnfiled: '則未分類', statPinned: '張釘選看板',
+      statsHint: '點右上黃色「＋」快速新增，或切換「看板」拖曳便利貼',
+      addNewNb: '建立新筆記本',
+      backToNbs: '‹ 筆記本', customizeNb: '主題設定', addHere: '+ 新增至此',
+      boardTip: '拖曳卡片可自由排布位置，點擊卡片開啟詳情'
+    },
+    en: {
+      tabSprings: 'Springs', tabNotebooks: 'Notebooks', tabExplore: 'Explore',
+      navHome: 'Home (All Springs)', navNotebooks: 'My Notebooks', navUnfiled: 'Unfiled', navExplore: 'Explore',
+      secActivities: 'Activities', secNotebooks: 'My Notebooks',
+      actWatch: 'Watch (Movies)', actCook: 'Cook (Recipes)', actRead: 'Read (Books & Web)', actShop: 'Shop (Products)', actTasks: 'Tasks & Lists',
+      btnExport: 'Export JSON', btnImport: 'Import JSON', btnReset: 'Reset Demo', footerNote: 'Auto-saved in local browser storage',
+      scopeAll: 'All', scopeMe: 'Only Me', scopeCollab: 'Collaborating', scopeFollow: 'Following',
+      viewGrid: 'Grid', viewList: 'List', viewBoard: 'Board',
+      qaTitle: 'Quick Add Spring', qaNbHint: 'Organize by topic?', qaNewNb: '+ New Notebook',
+      btnDelete: 'Delete', btnPin: 'Pin to Board', btnUnpin: 'Unpin', btnCancel: 'Cancel', btnSave: 'Save',
+      lblNbName: 'Notebook Name', lblNbDesc: 'Description', lblNbPrivacy: 'Privacy', lblNbSpine: 'Spine Color', lblNbTheme: 'Classic Theme & Texture',
+      btnDeleteNb: 'Delete Notebook', btnSaveNb: 'Save Notebook',
+      statSprings: 'Springs', statNotebooks: 'Notebooks', statUnfiled: 'Unfiled', statPinned: 'On Board',
+      statsHint: 'Tap the yellow + to add, or switch to Board to drag & pin',
+      addNewNb: 'New Notebook',
+      backToNbs: '‹ Notebooks', customizeNb: 'Theme', addHere: '+ Add Here',
+      boardTip: 'Drag pinned cards anywhere on the board. Click to edit.'
+    }
+  };
+
+  // ---------- Crisp Inline Icons ----------
+  function typeIconSvg(type, size = 13) {
+    const p = {
+      note: '<path d="M5 3h10l4 4v14H5z"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="14" y2="15"/>',
+      checklist: '<rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="7 11 10 14 16 8"/><line x1="8" y1="17" x2="16" y2="17"/>',
+      task: '<circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9.5"/>',
+      recipe: '<path d="M12 3a6 6 0 0 0-6 6v3h12V9a6 6 0 0 0-6-6z"/><line x1="4" y1="15" x2="20" y2="15"/><path d="M6 15v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/>',
+      movie: '<rect x="3" y="5" width="18" height="14" rx="2"/><polygon points="10 9 15.5 12 10 15 10 9" fill="currentColor"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+      place: '<path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/>',
+      product: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+      bookmark: '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/>'
+    }[type] || '<circle cx="12" cy="12" r="8"/>';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  }
+
+  // ---------- Rich Handcrafted SVG Artwork Banners for Typed Cards ----------
+  function mediaArtSvg(item) {
+    const title = escapeHtml(item.title || '');
+    switch (item.art || item.type) {
+      case 'ramen':
+      case 'recipe':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="rcBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6C88B"/><stop offset="100%" stop-color="#D97A3E"/></linearGradient></defs>
+          <rect width="320" height="150" fill="url(#rcBg)"/>
+          <circle cx="268" cy="30" r="44" fill="rgba(255,255,255,0.16)"/>
+          <ellipse cx="160" cy="116" rx="108" ry="18" fill="rgba(105,40,8,0.28)"/>
+          <path d="M74 68 h172 c0 50-32 62-86 62 s-86-12-86-62z" fill="#FFF8EE" stroke="#8C4820" stroke-width="3"/>
+          <path d="M84 74 h152 c-2 22-26 30-76 30 s-74-8-76-30z" fill="#C96528"/>
+          <ellipse cx="126" cy="70" rx="18" ry="12" fill="#FFFDF8" stroke="#E0A55A" stroke-width="2"/>
+          <circle cx="126" cy="70" r="6" fill="#F29E1C"/>
+          <rect x="158" y="60" width="24" height="12" rx="6" fill="#89B25A"/>
+          <circle cx="204" cy="68" r="10" fill="#E89E68" stroke="#A65529" stroke-width="2"/>
+          <path d="M110 42 q4-12 0-22 M148 38 q4-10 0-20 M190 44 q4-12 0-22" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      case 'pasta':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="150" fill="#E48F55"/>
+          <rect width="320" height="150" fill="url(#rcBg)" opacity="0.2"/>
+          <circle cx="160" cy="84" r="60" fill="#FDF9F0" stroke="#C5B298" stroke-width="4"/>
+          <circle cx="160" cy="84" r="46" fill="#F6D172"/>
+          <path d="M126 78 q20-18 42-2 t26-8 M124 94 q22-14 48 2 t28-10" fill="none" stroke="#D98B22" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="144" cy="72" r="9" fill="#C9412A"/><circle cx="182" cy="88" r="10" fill="#C9412A"/>
+          <ellipse cx="164" cy="64" rx="11" ry="6" fill="#4E9448" transform="rotate(-18 164 64)"/>
+          <ellipse cx="148" cy="100" rx="10" ry="5" fill="#4E9448" transform="rotate(25 148 100)"/>
+        </svg>`;
+      case 'movie':
+      case 'cinema':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="mvBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#223052"/><stop offset="100%" stop-color="#4A5F9E"/></linearGradient></defs>
+          <rect width="320" height="150" fill="url(#mvBg)"/>
+          <circle cx="238" cy="48" r="34" fill="#F6CE55" opacity="0.9"/>
+          <circle cx="250" cy="40" r="32" fill="#2A3960"/>
+          <path d="M0 112 L72 68 L138 104 L214 58 L320 118 L320 150 L0 150z" fill="#172038"/>
+          <path d="M0 128 L96 92 L180 126 L268 88 L320 116 L320 150 L0 150z" fill="#101729"/>
+          <rect x="0" y="0" width="22" height="150" fill="rgba(0,0,0,0.45)"/>
+          <rect x="298" y="0" width="22" height="150" fill="rgba(0,0,0,0.45)"/>
+          <g fill="#E6E9F2" opacity="0.55">
+            <rect x="6" y="12" width="10" height="12" rx="1.5"/><rect x="6" y="42" width="10" height="12" rx="1.5"/><rect x="6" y="72" width="10" height="12" rx="1.5"/><rect x="6" y="102" width="10" height="12" rx="1.5"/><rect x="6" y="132" width="10" height="12" rx="1.5"/>
+            <rect x="304" y="12" width="10" height="12" rx="1.5"/><rect x="304" y="42" width="10" height="12" rx="1.5"/><rect x="304" y="72" width="10" height="12" rx="1.5"/><rect x="304" y="102" width="10" height="12" rx="1.5"/><rect x="304" y="132" width="10" height="12" rx="1.5"/>
+          </g>
+        </svg>`;
+      case 'book':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="bkBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8A5C9B"/><stop offset="100%" stop-color="#4A2D5C"/></linearGradient></defs>
+          <rect width="320" height="150" fill="url(#bkBg)"/>
+          <rect x="96" y="16" width="132" height="118" rx="4" fill="#FBF4E4" stroke="#301A3E" stroke-width="2" transform="rotate(-4 160 75)"/>
+          <rect x="96" y="16" width="16" height="118" rx="2" fill="#D49B2A" transform="rotate(-4 160 75)"/>
+          <line x1="126" y1="42" x2="206" y2="36" stroke="#4F3760" stroke-width="4" stroke-linecap="round"/>
+          <line x1="128" y1="56" x2="196" y2="51" stroke="#A68FB5" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="170" cy="92" r="19" fill="#E8A938" opacity="0.88"/>
+          <rect x="192" y="12" width="12" height="36" fill="#C94646" transform="rotate(-4 160 75)"/>
+        </svg>`;
+      case 'place':
+      case 'kyoto':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="150" fill="#DFEAD8"/>
+          <!-- Mini vintage map roads -->
+          <path d="M-10 40 L330 58" stroke="#FFFFFF" stroke-width="14"/>
+          <path d="M-10 108 L330 92" stroke="#FFFFFF" stroke-width="11"/>
+          <path d="M84 -10 L108 160" stroke="#FFFFFF" stroke-width="13"/>
+          <path d="M222 -10 L204 160" stroke="#F8D97A" stroke-width="15"/>
+          <path d="M222 -10 L204 160" stroke="#E5B946" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="14" y="54" width="60" height="44" rx="4" fill="#B8D4E6" opacity="0.72"/>
+          <rect x="116" y="60" width="76" height="34" rx="4" fill="#C5DEB8"/>
+          <rect x="236" y="12" width="68" height="34" rx="4" fill="#EFE8D4"/>
+          <!-- Red Springpad map pin -->
+          <ellipse cx="160" cy="95" rx="14" ry="5" fill="rgba(0,0,0,0.22)"/>
+          <path d="M160 93 C160 93 184 68 184 48 A24 24 0 1 0 136 48 C136 68 160 93 160 93z" fill="#D9453B" stroke="#8C1E17" stroke-width="2"/>
+          <circle cx="160" cy="48" r="9" fill="#FFFFFF"/>
+        </svg>`;
+      case 'product':
+      case 'camera':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="prBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D7E6F2"/><stop offset="100%" stop-color="#9CBBD6"/></linearGradient></defs>
+          <rect width="320" height="150" fill="url(#prBg)"/>
+          <ellipse cx="160" cy="122" rx="82" ry="12" fill="rgba(22,42,64,0.18)"/>
+          <rect x="92" y="42" width="136" height="80" rx="8" fill="#2D333A" stroke="#181C20" stroke-width="2"/>
+          <rect x="92" y="42" width="136" height="22" rx="6" fill="#C9CFD6"/>
+          <rect x="110" y="34" width="28" height="10" rx="2" fill="#A6AEB8"/>
+          <circle cx="204" cy="53" r="6" fill="#D94F42"/>
+          <circle cx="160" cy="88" r="28" fill="#525B66" stroke="#D2D8DE" stroke-width="4"/>
+          <circle cx="160" cy="88" r="18" fill="#1C2936"/>
+          <circle cx="153" cy="81" r="5" fill="rgba(130,195,255,0.65)"/>
+        </svg>`;
+      case 'bookmark':
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="150" fill="#E3E6EA"/>
+          <rect x="34" y="22" width="252" height="108" rx="5" fill="#FFFFFF" stroke="#B6BDC6" stroke-width="2"/>
+          <rect x="34" y="22" width="252" height="24" rx="4" fill="#46505C"/>
+          <circle cx="48" cy="34" r="4" fill="#E6645A"/><circle cx="62" cy="34" r="4" fill="#F2C037"/><circle cx="76" cy="34" r="4" fill="#5AB868"/>
+          <rect x="52" y="60" width="90" height="12" rx="2" fill="#3D4652"/>
+          <rect x="52" y="80" width="210" height="7" rx="2" fill="#CBD1D8"/>
+          <rect x="52" y="94" width="184" height="7" rx="2" fill="#CBD1D8"/>
+          <rect x="52" y="108" width="142" height="7" rx="2" fill="#DCE0E5"/>
+        </svg>`;
+      default:
+        return `<svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMid slice">
+          <rect width="320" height="150" fill="#F5E9B8"/>
+          <text x="160" y="82" text-anchor="middle" fill="#8C6D1F" font-size="18" font-weight="700">${title.slice(0,12)}</text>
+        </svg>`;
+    }
+  }
+
+  // ---------- Default Rich Sample Dataset ----------
+  function createDefaultData() {
+    return {
+      notebooks: [
+        { id: 'nb-notes', name: '日常隨手記', desc: '靈感草稿、生活備忘與臨時想記下的事', theme: 'legal', spine: '#E2A418', privacy: 'private' },
+        { id: 'nb-kyoto', name: '京都秋日小旅行', desc: '楓葉景點、咖啡館地圖與打包清單', theme: 'cork', spine: '#8A5628', privacy: 'collab' },
+        { id: 'nb-cook', name: '週末廚房食譜', desc: '想試做的暖心料理與採買清單', theme: 'graph', spine: '#3B7EA1', privacy: 'private' },
+        { id: 'nb-media', name: '電影與書單收藏', desc: '深夜電影、小說與值得重讀的長文', theme: 'denim', spine: '#2F4660', privacy: 'public' },
+        { id: 'nb-shop', name: '生活選物願望清單', desc: '相機、文具與居家佈置好物', theme: 'linen', spine: '#8C7A62', privacy: 'private' },
+        { id: 'nb-work', name: '專案靈感板', desc: '介面參考、懷舊設計筆記與本週待辦', theme: 'kraft', spine: '#9A6F37', privacy: 'collab' }
+      ],
+      items: [
+        {
+          id: 'sp-1', type: 'note', scope: 'me',
+          title: '為什麼喜歡以前 App 的質感介面',
+          body: '微微的紙張紋理、有厚度的陰影、清晰的分類色條。\n不像現在什麼都白茫茫一片，以前打開筆記本真的像翻開實體小冊子一樣有溫度。\n記得把「看板」切到軟木塞模式看看！',
+          notebooks: ['nb-notes', 'nb-work'], tags: ['設計靈感', '懷舊UI'],
+          pinned: true, boardPos: { 'nb-notes': { x: 24, y: 46, r: -1.8 }, 'nb-work': { x: 28, y: 50, r: 1.4 } },
+          comments: [{ author: '自己', text: '黃色便條紙底紋超有感！', date: '昨天 21:40' }],
+          createdAt: '2 小時前'
+        },
+        {
+          id: 'sp-2', type: 'recipe', art: 'ramen', scope: 'me',
+          title: '濃厚味噌溏心蛋拉麵',
+          body: '湯頭先爆香蒜末與薑泥，加入赤味噌與白味噌各一匙炒香，再沖入雞高湯小火慢滾。\n搭配 6 分半溏心蛋與燙青江菜。',
+          meta: { time: '25 分鐘', servings: '2 人份' },
+          checklist: [
+            { text: '拉麵 2 球', done: true },
+            { text: '赤味噌 + 白味噌', done: true },
+            { text: '雞蛋 2 顆 (常溫)', done: false },
+            { text: '蔥花與玉米筍', done: false }
+          ],
+          statusDone: false,
+          notebooks: ['nb-cook'], tags: ['日式', '晚餐'],
+          pinned: true, boardPos: { 'nb-cook': { x: 26, y: 48, r: 1.6 } },
+          comments: [{ author: '小琪', text: '加一點柚子胡椒更讚', date: '3 天前' }],
+          createdAt: '昨天'
+        },
+        {
+          id: 'sp-3', type: 'place', art: 'kyoto', scope: 'collab',
+          title: '嵐山 % Arabica 渡月橋店',
+          body: '建議早上 8:30 前抵達避開人潮，拿杯熱拿鐵沿著桂川散步看晨霧，秋天河岸超美。',
+          meta: { address: '京都市右京區嵯峨天龍寺芒ノ馬場町 3-47', rating: 5 },
+          statusDone: false,
+          notebooks: ['nb-kyoto'], tags: ['京都', '咖啡'],
+          pinned: true, boardPos: { 'nb-kyoto': { x: 30, y: 52, r: -1.4 } },
+          comments: [{ author: '阿Ken', text: '這間我排第一天早上！', date: '2 天前' }],
+          createdAt: '2 天前'
+        },
+        {
+          id: 'sp-4', type: 'checklist', scope: 'collab',
+          title: '京都 5 天行李打包清單',
+          body: '11 月底早晚溫差大，記得帶輕羽絨與圍巾。',
+          checklist: [
+            { text: '護照與 ICOCA 交通卡', done: true },
+            { text: '底片相機 + 備用電池', done: true },
+            { text: '輕量摺疊傘', done: false },
+            { text: '行動電源與充電線', done: true },
+            { text: '發熱衣 x3', done: false }
+          ],
+          notebooks: ['nb-kyoto'], tags: ['旅行', '檢查表'],
+          pinned: true, boardPos: { 'nb-kyoto': { x: 292, y: 66, r: 1.8 } },
+          comments: [],
+          createdAt: '3 天前'
+        },
+        {
+          id: 'sp-5', type: 'movie', art: 'movie', scope: 'following',
+          title: '白日夢冒險王 (The Secret Life of Walter Mitty)',
+          body: '每當對日常感到倦怠時就想重看的一部片。冰島滑板長鏡頭配樂百聽不厭，提醒自己要真的出發去看看世界。',
+          meta: { year: '2013', rating: 5 },
+          statusDone: true,
+          notebooks: ['nb-media'], tags: ['電影', '勵志', '2013'],
+          pinned: true, boardPos: { 'nb-media': { x: 26, y: 50, r: -1.5 } },
+          comments: [],
+          createdAt: '5 天前'
+        },
+        {
+          id: 'sp-6', type: 'book', art: 'book', scope: 'me',
+          title: '設計的心理學 (The Design of Everyday Things)',
+          body: '唐·諾曼經典著作。關於「預設用途 (Affordance)」與直覺回饋的章節，正好可以解釋為什麼擬物化介面讓人感到安心。',
+          meta: { author: 'Don Norman', rating: 5 },
+          statusDone: false,
+          notebooks: ['nb-media', 'nb-work'], tags: ['閱讀', 'UI設計'],
+          pinned: true, boardPos: { 'nb-media': { x: 286, y: 62, r: 1.5 } },
+          comments: [],
+          createdAt: '1 週前'
+        },
+        {
+          id: 'sp-7', type: 'product', art: 'camera', scope: 'me',
+          title: 'Fujifilm X100 復古隨身相機',
+          body: '鋁合金機身配實體轉盤，手感紮實又有溫度。想趁二手品況好時入手一台當日常紀錄機。',
+          meta: { price: 'NT$ 24,500', store: '相機二手市集' },
+          statusDone: false,
+          notebooks: ['nb-shop'], tags: ['相機', '願望清單'],
+          pinned: true, boardPos: { 'nb-shop': { x: 30, y: 48, r: -1.2 } },
+          comments: [],
+          createdAt: '1 週前'
+        },
+        {
+          id: 'sp-8', type: 'task', scope: 'me',
+          title: '整理舊手機裡的備份相片與截圖',
+          body: '把 2013–2016 年最喜歡的 App 介面截圖分類存到電腦硬碟與雲端。',
+          meta: { due: '2026-12-30' },
+          statusDone: false,
+          notebooks: ['nb-notes'], tags: ['整理', '重要'],
+          pinned: true, boardPos: { 'nb-notes': { x: 288, y: 64, r: 1.5 } },
+          comments: [],
+          createdAt: '1 週前'
+        },
+        {
+          id: 'sp-9', type: 'recipe', art: 'pasta', scope: 'following',
+          title: '番茄羅勒蒜香義大利麵',
+          body: '橄欖油冷鍋煸蒜片至微金黃，加入對切小番茄壓出湯汁，起鍋前拌入大量新鮮九層塔與帕瑪森起司。',
+          meta: { time: '18 分鐘', servings: '1 人份' },
+          checklist: [
+            { text: '直麵 100g', done: false },
+            { text: '小番茄一盒', done: false },
+            { text: '新鮮羅勒一把', done: false }
+          ],
+          statusDone: true,
+          notebooks: ['nb-cook'], tags: ['義式', '快手菜'],
+          pinned: true, boardPos: { 'nb-cook': { x: 292, y: 68, r: -1.5 } },
+          comments: [],
+          createdAt: '2 週前'
+        },
+        {
+          id: 'sp-10', type: 'bookmark', art: 'bookmark', scope: 'following',
+          title: '經典 2012–2014 行動端介面回顧誌',
+          body: '收錄早期 Springpad、Path、Clear 與舊版 Evernote 的互動細節，探討擬物材質與卡片式閱讀的黃金時代。',
+          meta: { url: 'https://archive.example.org/classic-mobile-ui' },
+          statusDone: false,
+          notebooks: [], tags: ['靈感', '文章'],
+          pinned: false, boardPos: {},
+          comments: [],
+          createdAt: '2 週前'
+        },
+        {
+          id: 'sp-11', type: 'checklist', scope: 'me',
+          title: '週末超市採買清單',
+          body: '',
+          checklist: [
+            { text: '全脂鮮奶 1 瓶', done: false },
+            { text: '厚片吐司', done: true },
+            { text: '深焙咖啡豆', done: false },
+            { text: '奇異果 4 顆', done: false }
+          ],
+          notebooks: ['nb-shop'], tags: ['採買'],
+          pinned: true, boardPos: { 'nb-shop': { x: 290, y: 62, r: 1.6 } },
+          comments: [],
+          createdAt: '3 週前'
+        },
+        {
+          id: 'sp-12', type: 'note', scope: 'me',
+          title: '隨手記下的咖啡豆沖煮參數',
+          body: '衣索比亞水洗耶加雪菲：粉重 15g / 水溫 91°C / 總水量 240ml。\n悶蒸 30 秒，總時間約 2 分 15 秒，尾韻有檸檬紅茶香氣。',
+          notebooks: [], tags: ['咖啡', '手沖'],
+          pinned: false, boardPos: {},
+          comments: [],
+          createdAt: '1 個月前'
+        }
+      ]
+    };
+  }
+
+  const EXPLORE_TEMPLATES = [
+    {
+      name: '咖啡館巡禮地圖', desc: '記錄想去的獨立咖啡店、推薦品項與手繪風格地圖', theme: 'cork', spine: '#7A4A24',
+      sampleItems: [
+        { type: 'place', art: 'kyoto', title: '巷弄老宅手沖咖啡', body: '木頭窗邊座位光線很好，推薦肉桂捲與淺焙手沖。', meta: { address: '台北市大安區溫州街巷內', rating: 5 }, tags: ['咖啡館'] },
+        { type: 'note', title: '咖啡館評分標準', body: '插座數量、桌距、背景音樂音量、安靜程度與甜點表現。', tags: ['探店筆記'] }
+      ]
+    },
+    {
+      name: '黑板讀書與學習牆', desc: '深綠黑板材質，整理讀書摘要與重點卡片', theme: 'chalk', spine: '#202926',
+      sampleItems: [
+        { type: 'book', art: 'book', title: '原子習慣', body: '把好習慣的啟動摩擦力降到最低，每天進步 1%。', meta: { author: 'James Clear', rating: 5 }, tags: ['成長'] },
+        { type: 'task', title: '完成本週讀書筆記整理', body: '彙整三個最受用的重點章節', meta: { due: '2027-01-03' }, tags: ['學習'] }
+      ]
+    },
+    {
+      name: '清爽薄荷每日計畫', desc: '細點薄荷綠背景，搭配每日待辦與清單', theme: 'mint', spine: '#2E8770',
+      sampleItems: [
+        { type: 'checklist', title: '晨間開啟儀式', body: '', checklist: [{ text: '喝一杯溫開水', done: false }, { text: '寫下今天最重要的 3 件事', done: false }, { text: '伸展 5 分鐘', done: false }], tags: ['日常'] }
+      ]
+    },
+    {
+      name: '影迷片單收集冊', desc: '牛仔布封面質感，整理年度必看電影清單', theme: 'denim', spine: '#2F4660',
+      sampleItems: [
+        { type: 'movie', art: 'movie', title: '海街日記', body: '鎌倉四季光影與四姊妹的溫柔日常，適合下雨天重看。', meta: { year: '2015', rating: 5 }, tags: ['日影', '療癒'] }
+      ]
+    }
+  ];
+
+  // ---------- Application State ----------
+  let data = loadData();
+  const state = {
+    lang: data.lang === 'en' ? 'en' : 'zh',
+    mode: 'home',       // 'home' | 'notebooks' | 'notebook' | 'unfiled' | 'explore'
+    notebookId: null,
+    activity: null,     // null | 'watch' | 'cook' | 'read' | 'shop' | 'tasks'
+    scope: 'all',       // 'all' | 'me' | 'collab' | 'following'
+    view: 'grid',       // 'grid' | 'list' | 'board'
+    query: '',
+    tagFilter: null,
+    drawerOpenMobile: false,
+    drawerCollapsed: false,
+    phoneMode: false,
+    editingSpringId: null,
+    draftSpring: null,
+    editingNotebookId: null,
+    selectedNbTheme: 'cork'
+  };
+
+  function isRecord(value) {
+    return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function normalizeData(parsed) {
+    if (!isRecord(parsed) || !Array.isArray(parsed.notebooks) || !Array.isArray(parsed.items)) return null;
+    if (!parsed.notebooks.every(isRecord) || !parsed.items.every(isRecord)) return null;
+    const asString = (value, fallback = '') => (typeof value === 'string' ? value : fallback);
+    const asStringArray = (value) => Array.isArray(value) ? value.filter(v => typeof v === 'string') : [];
+    return {
+      lang: parsed.lang === 'en' ? 'en' : 'zh',
+      notebooks: parsed.notebooks.map(nb => ({
+        id: asString(nb.id, uid('nb')),
+        name: asString(nb.name, '未命名筆記本'),
+        desc: asString(nb.desc),
+        theme: THEMES[nb.theme] ? nb.theme : 'paper',
+        spine: asString(nb.spine, '#D98212'),
+        privacy: ['private', 'collab', 'public'].includes(nb.privacy) ? nb.privacy : 'private'
+      })),
+      items: parsed.items.map(item => ({
+        ...item,
+        id: asString(item.id, uid('sp')),
+        type: TYPES[item.type] ? item.type : 'note',
+        scope: ['me', 'collab', 'following'].includes(item.scope) ? item.scope : 'me',
+        title: asString(item.title),
+        body: asString(item.body),
+        notebooks: asStringArray(item.notebooks),
+        tags: asStringArray(item.tags),
+        pinned: item.pinned === true,
+        statusDone: item.statusDone === true,
+        boardPos: isRecord(item.boardPos) ? item.boardPos : {},
+        meta: isRecord(item.meta) ? item.meta : {},
+        checklist: Array.isArray(item.checklist)
+          ? item.checklist.filter(isRecord).map(c => ({ text: asString(c.text), done: c.done === true }))
+          : [],
+        comments: Array.isArray(item.comments)
+          ? item.comments.filter(isRecord).map(c => ({
+              author: asString(c.author, '自己'), text: asString(c.text), date: asString(c.date)
+            }))
+          : [],
+        createdAt: asString(item.createdAt)
+      }))
+    };
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const normalized = normalizeData(JSON.parse(raw));
+        if (normalized) return normalized;
+      }
+    } catch (e) {}
+    return createDefaultData();
+  }
+
+  let storageWarningShown = false;
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      storageWarningShown = false;
+      return true;
+    } catch (e) {
+      if (!storageWarningShown) {
+        storageWarningShown = true;
+        setTimeout(() => showToast(state.lang === 'zh'
+          ? '儲存失敗：瀏覽器儲存空間可能不足，請先匯出備份'
+          : 'Save failed: browser storage may be full. Please export a backup.'), 0);
+      }
+      return false;
+    }
+  }
+
+  let confirmAction = null;
+  function openConfirmAction({ title, message, okText, onConfirm }) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = message;
+    document.getElementById('btnConfirmOk').textContent = okText;
+    document.getElementById('btnConfirmCancel').textContent = state.lang === 'zh' ? '取消' : 'Cancel';
+    confirmAction = onConfirm;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function uid(prefix) {
+    return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || key;
+  }
+
+  function typeName(type) {
+    return TYPES[type] ? TYPES[type][state.lang] : type;
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // ---------- Filtering Logic ----------
+  function getFilteredItems() {
+    let items = data.items.slice();
+    if (state.mode === 'notebook' && state.notebookId) {
+      items = items.filter(it => (it.notebooks || []).includes(state.notebookId));
+    } else if (state.mode === 'unfiled') {
+      items = items.filter(it => !it.notebooks || it.notebooks.length === 0);
+    }
+
+    if (state.activity) {
+      items = items.filter(it => TYPES[it.type]?.activity === state.activity);
+    }
+
+    if (state.mode === 'home' && state.scope !== 'all') {
+      items = items.filter(it => it.scope === state.scope);
+    }
+
+    if (state.tagFilter) {
+      items = items.filter(it => (it.tags || []).includes(state.tagFilter));
+    }
+
+    const q = state.query.trim().toLowerCase();
+    if (q) {
+      items = items.filter(it => {
+        const hay = [
+          it.title, it.body, (it.tags || []).join(' '),
+          it.meta?.author || '', it.meta?.address || '', it.meta?.store || '',
+          (it.checklist || []).map(c => c.text).join(' ')
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    return items;
+  }
+
+  // ---------- Sidebar & Header Sync ----------
+  function applyI18n() {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+    });
+    document.getElementById('drawerSearchInput').placeholder = state.lang === 'zh' ? '搜尋我的筆記...' : 'Search my stuff...';
+    document.getElementById('topSearchInput').placeholder = state.lang === 'zh' ? '搜尋標題、內容、標籤...' : 'Search title, body, tags...';
+  }
+
+  function renderSidebar() {
+    const cnt = (fn) => data.items.filter(fn).length;
+    document.getElementById('cntAll').textContent = data.items.length;
+    document.getElementById('cntNotebooks').textContent = data.notebooks.length;
+    document.getElementById('cntUnfiled').textContent = cnt(i => !i.notebooks || i.notebooks.length === 0);
+    document.getElementById('cntWatch').textContent = cnt(i => TYPES[i.type]?.activity === 'watch');
+    document.getElementById('cntCook').textContent = cnt(i => TYPES[i.type]?.activity === 'cook');
+    document.getElementById('cntRead').textContent = cnt(i => TYPES[i.type]?.activity === 'read');
+    document.getElementById('cntShop').textContent = cnt(i => TYPES[i.type]?.activity === 'shop');
+    document.getElementById('cntTasks').textContent = cnt(i => TYPES[i.type]?.activity === 'tasks');
+
+    document.querySelectorAll('.drawer-item[data-nav]').forEach(btn => {
+      const nav = btn.getAttribute('data-nav');
+      const isAct = (nav === state.mode && !state.activity) || (nav === 'notebooks' && state.mode === 'notebooks');
+      btn.classList.toggle('active', isAct);
+    });
+    document.querySelectorAll('.drawer-item[data-activity]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-activity') === state.activity);
+    });
+
+    const nbList = document.getElementById('drawerNotebooksList');
+    nbList.innerHTML = data.notebooks.map(nb => {
+      const th = THEMES[nb.theme] || THEMES.paper;
+      const count = data.items.filter(i => (i.notebooks || []).includes(nb.id)).length;
+      const active = state.mode === 'notebook' && state.notebookId === nb.id;
+      return `<button class="drawer-item ${active ? 'active' : ''}" data-nb-id="${escapeHtml(nb.id)}">
+        <span class="nb-swatch-mini ${th.cls}" style="border-left-color:${escapeHtml(nb.spine || th.spine)}"></span>
+        <span class="di-label">${escapeHtml(nb.name)}</span>
+        <span class="di-count">${count}</span>
+      </button>`;
+    }).join('');
+
+    nbList.querySelectorAll('[data-nb-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = 'notebook';
+        state.notebookId = btn.getAttribute('data-nb-id');
+        state.activity = null;
+        state.tagFilter = null;
+        closeMobileDrawer();
+        renderAll();
+      });
+    });
+
+    // Top tabs active state
+    document.querySelectorAll('.top-tab').forEach(tab => {
+      const k = tab.getAttribute('data-tab');
+      const act = (k === 'home' && (state.mode === 'home' || state.mode === 'unfiled'))
+        || (k === 'notebooks' && (state.mode === 'notebooks' || state.mode === 'notebook'))
+        || (k === 'explore' && state.mode === 'explore');
+      tab.classList.toggle('active', act);
+    });
+
+    // Mobile dropdown title
+    let mt = t('tabSprings');
+    if (state.activity) {
+      const map = { watch: 'actWatch', cook: 'actCook', read: 'actRead', shop: 'actShop', tasks: 'actTasks' };
+      mt = t(map[state.activity]);
+    } else if (state.mode === 'notebooks') mt = t('tabNotebooks');
+    else if (state.mode === 'explore') mt = t('tabExplore');
+    else if (state.mode === 'unfiled') mt = t('navUnfiled');
+    else if (state.mode === 'notebook') {
+      const nb = data.notebooks.find(n => n.id === state.notebookId);
+      mt = nb ? nb.name : t('tabNotebooks');
+    }
+    document.getElementById('mobileViewTitle').textContent = mt;
+  }
+
+  // ---------- Main Render Dispatcher ----------
+  function renderAll() {
+    applyI18n();
+    renderSidebar();
+
+    const canvas = document.getElementById('canvasScroll');
+    const nbBanner = document.getElementById('nbBanner');
+    const subbar = document.getElementById('subbar');
+    const scopeGroup = document.getElementById('scopeGroup');
+    const viewSwitcher = document.getElementById('viewSwitcher');
+    const filterBar = document.getElementById('filterPillBar');
+    const main = document.getElementById('mainContent');
+
+    // Clear canvas texture classes
+    Object.values(THEMES).forEach(th => canvas.classList.remove(th.cls));
+    canvas.classList.remove('is-dark-tex');
+
+    // Sync view switcher buttons
+    viewSwitcher.querySelectorAll('.view-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-view') === state.view);
+    });
+    scopeGroup.querySelectorAll('.scope-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-scope') === state.scope);
+    });
+
+    // Filter pill indicators
+    const pills = [];
+    if (state.activity) {
+      const map = { watch: 'actWatch', cook: 'actCook', read: 'actRead', shop: 'actShop', tasks: 'actTasks' };
+      pills.push(`<span class="active-filter-chip">${escapeHtml(t(map[state.activity]))}<button data-clear="activity" title="清除">×</button></span>`);
+    }
+    if (state.tagFilter) {
+      pills.push(`<span class="active-filter-chip">#${escapeHtml(state.tagFilter)}<button data-clear="tag" title="清除">×</button></span>`);
+    }
+    if (state.query.trim()) {
+      pills.push(`<span class="active-filter-chip">「${escapeHtml(state.query.trim())}」<button data-clear="query" title="清除">×</button></span>`);
+    }
+    filterBar.innerHTML = pills.join('');
+    filterBar.querySelectorAll('[data-clear]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const w = btn.getAttribute('data-clear');
+        if (w === 'activity') state.activity = null;
+        if (w === 'tag') state.tagFilter = null;
+        if (w === 'query') {
+          state.query = '';
+          document.getElementById('drawerSearchInput').value = '';
+          document.getElementById('topSearchInput').value = '';
+          document.getElementById('drawerSearchClear').classList.remove('show');
+        }
+        renderAll();
+      });
+    });
+
+    if (state.mode === 'notebooks') {
+      nbBanner.style.display = 'none';
+      subbar.style.display = 'none';
+      canvas.classList.add('tex-paper');
+      renderNotebooksView(main);
+      return;
+    }
+
+    if (state.mode === 'explore') {
+      nbBanner.style.display = 'none';
+      subbar.style.display = 'none';
+      canvas.classList.add('tex-paper');
+      renderExploreView(main);
+      return;
+    }
+
+    subbar.style.display = 'flex';
+    scopeGroup.style.display = state.mode === 'home' ? 'inline-flex' : 'none';
+    viewSwitcher.style.display = 'inline-flex';
+
+    if (state.mode === 'notebook') {
+      const nb = data.notebooks.find(n => n.id === state.notebookId);
+      if (!nb) {
+        state.mode = 'notebooks';
+        renderAll();
+        return;
+      }
+      const th = THEMES[nb.theme] || THEMES.paper;
+      canvas.classList.add(th.cls);
+      if (th.dark) canvas.classList.add('is-dark-tex');
+
+      const nbCount = data.items.filter(i => (i.notebooks || []).includes(nb.id)).length;
+      const privText = nb.privacy === 'private' ? '🔒 私人' : nb.privacy === 'collab' ? '👥 共同協作' : '🌐 公開';
+      nbBanner.style.display = 'flex';
+      nbBanner.style.background = th.bannerBg;
+      nbBanner.style.color = th.bannerText;
+      nbBanner.style.borderLeft = `10px solid ${nb.spine || th.spine}`;
+      nbBanner.innerHTML = `
+        <div class="nb-banner-left">
+          <button class="nb-back-btn" id="btnNbBack">${escapeHtml(t('backToNbs'))}</button>
+          <div class="nb-banner-info">
+            <div class="nb-banner-title-row">
+              <h1 class="nb-banner-title">${escapeHtml(nb.name)}</h1>
+              <span style="font-size:11px;padding:1px 6px;border-radius:2px;background:rgba(0,0,0,0.16);">${privText}</span>
+            </div>
+            <div class="nb-banner-meta">
+              <span>${escapeHtml(nb.desc || '')}</span>
+              <span>· ${nbCount} Springs</span>
+              <span>· ${escapeHtml(th[state.lang])}</span>
+            </div>
+          </div>
+        </div>
+        <div class="nb-banner-actions">
+          <button class="nb-tool-btn" id="btnCustomizeNb">🎨 ${escapeHtml(t('customizeNb'))}</button>
+          <button class="nb-tool-btn primary" id="btnAddInNb">${escapeHtml(t('addHere'))}</button>
+        </div>
+      `;
+      document.getElementById('btnNbBack').addEventListener('click', () => { state.mode = 'notebooks'; renderAll(); });
+      document.getElementById('btnCustomizeNb').addEventListener('click', () => openNotebookModal(nb.id));
+      document.getElementById('btnAddInNb').addEventListener('click', () => openQuickAdd());
+    } else {
+      nbBanner.style.display = 'none';
+      canvas.classList.add('tex-paper');
+    }
+
+    const items = getFilteredItems();
+
+    // Optional Springpad 4.0 Stats Bar on Home
+    let headerHtml = '';
+    if (state.mode === 'home' && !state.activity && !state.query && !state.tagFilter) {
+      const unfiledCnt = data.items.filter(i => !i.notebooks || i.notebooks.length === 0).length;
+      const pinCnt = data.items.filter(i => i.pinned).length;
+      headerHtml = `
+        <div class="stats-strip">
+          <div class="stat-item" data-jump="all"><span class="stat-num">${data.items.length}</span><span class="stat-label">${escapeHtml(t('statSprings'))}</span></div>
+          <div class="stat-item" data-jump="notebooks"><span class="stat-num">${data.notebooks.length}</span><span class="stat-label">${escapeHtml(t('statNotebooks'))}</span></div>
+          <div class="stat-item" data-jump="unfiled"><span class="stat-num">${unfiledCnt}</span><span class="stat-label">${escapeHtml(t('statUnfiled'))}</span></div>
+          <div class="stat-item" data-jump="board"><span class="stat-num">${pinCnt}</span><span class="stat-label">${escapeHtml(t('statPinned'))}</span></div>
+          <div class="stats-hint">${escapeHtml(t('statsHint'))}</div>
+        </div>
+      `;
+    }
+
+    if (items.length === 0) {
+      main.innerHTML = headerHtml + `
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 64 64" opacity="0.7">
+            <rect x="10" y="8" width="44" height="48" rx="6" fill="#F2B21B"/>
+            <rect x="10" y="8" width="9" height="48" rx="3" fill="#D48410"/>
+            <path d="M27 20h18v18h-8v-8h-10z" fill="#FFF"/>
+          </svg>
+          <h3>${state.lang === 'zh' ? '這裡還沒有任何筆記' : 'No Springs here yet'}</h3>
+          <p style="font-size:13px;margin:0 0 14px;">${state.lang === 'zh' ? '點擊右上角經典黃色「＋」按鈕新增第一則 Spring！' : 'Tap the golden + button in the top bar to add your first Spring.'}</p>
+          <button class="btn btn-primary" id="btnEmptyAdd">+ ${state.lang === 'zh' ? '快速新增' : 'Quick Add'}</button>
+        </div>`;
+      document.getElementById('btnEmptyAdd').addEventListener('click', openQuickAdd);
+      bindStatsStrip(main);
+      return;
+    }
+
+    if (state.view === 'grid') {
+      main.innerHTML = headerHtml + `<div class="card-grid">${items.map(it => renderSpringCard(it)).join('')}</div>`;
+      bindCardInteractions(main);
+    } else if (state.view === 'list') {
+      main.innerHTML = headerHtml + `<div class="card-list">${items.map(it => renderListRow(it)).join('')}</div>`;
+      bindCardInteractions(main);
+    } else {
+      const boardItems = items.filter(i => state.mode === 'notebook' ? true : i.pinned);
+      const listToShow = boardItems.length ? boardItems : items;
+      const nb = state.mode === 'notebook' ? data.notebooks.find(n => n.id === state.notebookId) : null;
+      const boardTex = nb ? (THEMES[nb.theme]?.cls || 'tex-cork') : 'tex-cork';
+      const boardKey = state.mode === 'notebook' ? state.notebookId : '__home__';
+      main.innerHTML = headerHtml + renderBoardHtml(listToShow, boardTex, boardKey);
+      bindCardInteractions(main);
+      bindBoardDrag(main, boardKey);
+    }
+    bindStatsStrip(main);
+  }
+
+  function bindStatsStrip(root) {
+    root.querySelectorAll('.stat-item[data-jump]').forEach(el => {
+      el.addEventListener('click', () => {
+        const j = el.getAttribute('data-jump');
+        if (j === 'notebooks') { state.mode = 'notebooks'; renderAll(); }
+        else if (j === 'unfiled') { state.mode = 'unfiled'; renderAll(); }
+        else if (j === 'board') { state.view = 'board'; renderAll(); }
+        else { state.scope = 'all'; state.view = 'grid'; renderAll(); }
+      });
+    });
+  }
+
+  function renderSpringCard(item, extraClass = '', extraStyle = '', withPin = false) {
+    const ty = TYPES[item.type] || TYPES.note;
+    const hasArt = ['recipe', 'movie', 'book', 'place', 'product', 'bookmark'].includes(item.type);
+    const scopeLabel = item.scope === 'collab' ? '協作' : item.scope === 'following' ? '追蹤' : '';
+    const nbNames = (item.notebooks || [])
+      .map(id => data.notebooks.find(n => n.id === id)?.name)
+      .filter(Boolean);
+
+    let mediaHtml = '';
+    if (hasArt) {
+      let badge = '';
+      if (item.type === 'product' && item.meta?.price) badge = escapeHtml(item.meta.price);
+      else if (item.type === 'recipe' && item.meta?.time) badge = '⏱ ' + escapeHtml(item.meta.time);
+      else if (item.type === 'movie' && item.meta?.year) badge = escapeHtml(item.meta.year);
+      else if (item.type === 'book' && item.meta?.author) badge = escapeHtml(item.meta.author);
+      mediaHtml = `<div class="card-media">${mediaArtSvg(item)}${badge ? `<span class="card-media-badge">${badge}</span>` : ''}</div>`;
+    }
+
+    let subinfoHtml = '';
+    if (item.meta?.rating) {
+      const stars = '★'.repeat(item.meta.rating) + '☆'.repeat(5 - item.meta.rating);
+      subinfoHtml += `<span class="star-row">${stars}</span>`;
+    }
+    if (item.type === 'task' && item.meta?.due) {
+      subinfoHtml += `<span style="color:#C24141;font-weight:700;">⏰ ${escapeHtml(item.meta.due)}</span>`;
+    }
+    if (item.type === 'place' && item.meta?.address) {
+      subinfoHtml += `<span>${escapeHtml(item.meta.address)}</span>`;
+    }
+    if (item.type === 'bookmark' && item.meta?.url) {
+      try {
+        const host = new URL(item.meta.url).hostname;
+        subinfoHtml += `<span style="color:var(--sp-link);">🔗 ${escapeHtml(host)}</span>`;
+      } catch (e) {}
+    }
+
+    let statusHtml = '';
+    if (['recipe', 'movie', 'book', 'place', 'product', 'task', 'bookmark'].includes(item.type)) {
+      const lbl = item.statusDone ? ty.statusDone : ty.statusTodo;
+      statusHtml = `<button class="status-toggle-pill ${item.statusDone ? 'done' : ''}" data-action="toggle-status" data-id="${escapeHtml(item.id)}">${item.statusDone ? '✓ ' : ''}${escapeHtml(lbl)}</button>`;
+    }
+
+    let checklistHtml = '';
+    if (item.checklist && item.checklist.length > 0) {
+      const doneCnt = item.checklist.filter(c => c.done).length;
+      const pct = Math.round((doneCnt / item.checklist.length) * 100);
+      checklistHtml = `
+        <ul class="card-checklist">
+          ${item.checklist.slice(0, 5).map((c, idx) => `
+            <li class="card-check-item" data-action="toggle-check" data-id="${escapeHtml(item.id)}" data-idx="${idx}">
+              <span class="sp-checkbox ${c.done ? 'checked' : ''}">${c.done ? '✓' : ''}</span>
+              <span class="card-check-text ${c.done ? 'checked' : ''}">${escapeHtml(c.text)}</span>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="check-progress" title="${doneCnt}/${item.checklist.length}"><div style="width:${pct}%"></div></div>
+      `;
+    }
+
+    const tagsHtml = (item.tags && item.tags.length)
+      ? `<div class="card-tags">${item.tags.map(tg => `<span class="tag-chip" data-action="tag" data-tag="${escapeHtml(tg)}">#${escapeHtml(tg)}</span>`).join('')}</div>`
+      : '';
+
+    const pinColors = ['#D4433A', '#F0B418', '#2E86AB', '#3E9A5C'];
+    const pinColor = pinColors[(item.id.charCodeAt(item.id.length - 1) || 0) % pinColors.length];
+    const pinDom = withPin ? `<div class="pushpin" style="background:${pinColor};"></div>` : '';
+
+    return `
+      <article class="spring-card type-${escapeHtml(item.type)} ${extraClass}" data-card-id="${escapeHtml(item.id)}" style="${extraStyle}">
+        ${pinDom}
+        <div class="card-ribbon" style="background:linear-gradient(180deg, ${ty.color}, ${darken(ty.color, 12)});">
+          <span class="card-ribbon-left">${typeIconSvg(item.type, 12)} ${escapeHtml(typeName(item.type))}</span>
+          <span class="card-ribbon-right">
+            ${scopeLabel ? `<span class="scope-badge">${scopeLabel}</span>` : ''}
+            <span>${escapeHtml(item.createdAt || '')}</span>
+          </span>
+        </div>
+        ${mediaHtml}
+        <div class="card-content">
+          <div class="card-title-row">
+            <h3 class="card-title ${item.type === 'task' && item.statusDone ? 'done' : ''}">${escapeHtml(item.title)}</h3>
+          </div>
+          ${subinfoHtml ? `<div class="card-subinfo">${subinfoHtml}</div>` : ''}
+          ${statusHtml ? `<div>${statusHtml}</div>` : ''}
+          ${item.body ? `<p class="card-body-text">${escapeHtml(item.body)}</p>` : ''}
+          ${checklistHtml}
+          ${tagsHtml}
+        </div>
+        <div class="card-footer">
+          <div class="card-footer-left">
+            <span class="card-nb-label">${nbNames.length ? '📓 ' + escapeHtml(nbNames[0]) + (nbNames.length > 1 ? ` +${nbNames.length - 1}` : '') : (state.lang === 'zh' ? '未分類' : 'Unfiled')}</span>
+          </div>
+          <div class="card-footer-right">
+            ${(item.comments && item.comments.length) ? `<span class="card-meta-count">💬 ${item.comments.length}</span>` : ''}
+            <button class="card-pin-btn ${item.pinned ? 'pinned' : ''}" data-action="toggle-pin" data-id="${escapeHtml(item.id)}" title="${item.pinned ? '取消釘選看板' : '釘選到看板'}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="${item.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M5 17h14v-1.7a2 2 0 0 0-.8-1.6L16 12V6h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v6l-2.2 1.7a2 2 0 0 0-.8 1.6z"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderListRow(item) {
+    const ty = TYPES[item.type] || TYPES.note;
+    const hasArt = ['recipe', 'movie', 'book', 'place', 'product', 'bookmark'].includes(item.type);
+    const thumb = hasArt
+      ? mediaArtSvg(item)
+      : `<div style="width:100%;height:100%;background:${ty.color};display:flex;align-items:center;justify-content:center;">${typeIconSvg(item.type, 20)}</div>`;
+    const nbName = (item.notebooks || []).map(id => data.notebooks.find(n => n.id === id)?.name).filter(Boolean).join(', ');
+    return `
+      <div class="list-row" data-card-id="${escapeHtml(item.id)}">
+        <div class="list-type-stripe" style="background:${ty.color};"></div>
+        <div class="list-thumb">${thumb}</div>
+        <div class="list-main">
+          <div class="list-title ${item.type === 'task' && item.statusDone ? 'done' : ''}">${escapeHtml(item.title)}</div>
+          <div class="list-snippet">${escapeHtml(item.body || (item.checklist ? `${item.checklist.filter(c => c.done).length}/${item.checklist.length} 項` : ''))}</div>
+        </div>
+        <div class="list-meta">
+          ${nbName ? `<span class="tag-chip hide-narrow">${escapeHtml(nbName)}</span>` : ''}
+          <span>${escapeHtml(item.createdAt || '')}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBoardHtml(items, boardTex, boardKey) {
+    const cols = 3;
+    const cardsHtml = items.map((it, idx) => {
+      const saved = it.boardPos && it.boardPos[boardKey];
+      const defX = 28 + (idx % cols) * 252 + ((idx * 17) % 16);
+      const defY = 48 + Math.floor(idx / cols) * 270 + ((idx * 13) % 14);
+      const defR = ((idx % 2 === 0 ? -1 : 1) * (1.0 + (idx % 3) * 0.55));
+      const x = saved ? saved.x : defX;
+      const y = saved ? saved.y : defY;
+      const r = saved && saved.r != null ? saved.r : defR;
+      const style = `left:${x}px; top:${y}px; transform:rotate(${r}deg); z-index:${idx + 2};`;
+      return renderSpringCard(it, 'board-card', style, true);
+    }).join('');
+    const maxRows = Math.ceil(items.length / cols);
+    const minH = Math.max(580, maxRows * 300 + 80);
+    return `
+      <div class="board-frame ${boardTex}">
+        <div class="board-inner" style="min-height:${minH}px;">
+          <div class="board-hint">📌 ${escapeHtml(t('boardTip'))}</div>
+          ${cardsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderNotebooksView(main) {
+    const cards = data.notebooks.map(nb => {
+      const th = THEMES[nb.theme] || THEMES.paper;
+      const nbItems = data.items.filter(i => (i.notebooks || []).includes(nb.id));
+      const privIcon = nb.privacy === 'private' ? '🔒' : nb.privacy === 'collab' ? '👥' : '🌐';
+      const collage = [];
+      for (let i = 0; i < 4; i++) {
+        const it = nbItems[i];
+        if (!it) {
+          collage.push(`<div class="nb-collage-cell empty"></div>`);
+        } else if (['recipe', 'movie', 'book', 'place', 'product', 'bookmark'].includes(it.type)) {
+          collage.push(`<div class="nb-collage-cell" style="padding:0;">${mediaArtSvg(it)}</div>`);
+        } else {
+          const ty = TYPES[it.type] || TYPES.note;
+          collage.push(`<div class="nb-collage-cell" style="background:${it.type === 'note' ? '#FFF9D1' : '#F4F2EC'};border-top:3px solid ${ty.color};">${escapeHtml(it.title.slice(0, 14))}</div>`);
+        }
+      }
+      return `
+        <article class="notebook-tile" data-open-nb="${escapeHtml(nb.id)}">
+          <div class="nb-spine" style="background:${escapeHtml(nb.spine || th.spine)};"></div>
+          <div class="nb-cover-collage ${th.cls}">
+            ${collage.join('')}
+          </div>
+          <div class="nb-info">
+            <div class="nb-title-line">
+              <h3 class="nb-name">${escapeHtml(nb.name)}</h3>
+              <button class="nb-gear-btn" data-edit-nb="${escapeHtml(nb.id)}" title="設定主題與封面">⚙</button>
+            </div>
+            <p class="nb-desc">${escapeHtml(nb.desc || '')}</p>
+            <div class="nb-meta">
+              <span>${privIcon} ${nbItems.length} Springs</span>
+              <span>${escapeHtml(th[state.lang])}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    main.innerHTML = `
+      <div class="notebooks-grid">
+        ${cards}
+        <button class="notebook-add-tile" id="btnAddNotebookTile">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span style="font-weight:700;font-size:13.5px;">${escapeHtml(t('addNewNb'))}</span>
+        </button>
+      </div>
+    `;
+
+    main.querySelectorAll('[data-open-nb]').forEach(tile => {
+      tile.addEventListener('click', (e) => {
+        if (e.target.closest('[data-edit-nb]')) return;
+        state.mode = 'notebook';
+        state.notebookId = tile.getAttribute('data-open-nb');
+        state.activity = null;
+        state.tagFilter = null;
+        renderAll();
+      });
+    });
+    main.querySelectorAll('[data-edit-nb]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openNotebookModal(btn.getAttribute('data-edit-nb'));
+      });
+    });
+    document.getElementById('btnAddNotebookTile').addEventListener('click', () => openNotebookModal(null));
+  }
+
+  function renderExploreView(main) {
+    main.innerHTML = `
+      <div class="explore-hero">
+        <div>
+          <h2>${state.lang === 'zh' ? 'Springpad 筆記本範本市集' : 'Springpad Notebook Store'}</h2>
+          <p>${state.lang === 'zh' ? '一鍵複製經典主題材質與範例卡片到「我的筆記本」，重溫當時隨手收集的樂趣。' : 'One-click clone themed notebook templates straight into your collection.'}</p>
+        </div>
+        <span style="font-size:12px;background:rgba(242,178,27,0.2);border:1px solid rgba(242,178,27,0.45);color:#FCD965;padding:4px 10px;border-radius:3px;font-weight:700;">4.5 經典範本</span>
+      </div>
+      <div class="notebooks-grid">
+        ${EXPLORE_TEMPLATES.map((tpl, idx) => {
+          const th = THEMES[tpl.theme] || THEMES.paper;
+          return `
+            <article class="notebook-tile" style="cursor:default;">
+              <div class="nb-spine" style="background:${escapeHtml(tpl.spine)};"></div>
+              <div class="nb-cover-collage ${th.cls}">
+                ${[0,1,2,3].map(i => {
+                  const s = tpl.sampleItems[i];
+                  if (!s) return `<div class="nb-collage-cell empty"></div>`;
+                  if (['recipe','movie','book','place','product','bookmark'].includes(s.type)) {
+                    return `<div class="nb-collage-cell" style="padding:0;">${mediaArtSvg(s)}</div>`;
+                  }
+                  return `<div class="nb-collage-cell" style="background:#FFF8D6;">${escapeHtml(s.title.slice(0,12))}</div>`;
+                }).join('')}
+              </div>
+              <div class="nb-info">
+                <h3 class="nb-name">${escapeHtml(tpl.name)}</h3>
+                <p class="nb-desc">${escapeHtml(tpl.desc)}</p>
+                <div class="nb-meta">
+                  <span>${tpl.sampleItems.length} 則範例</span>
+                  <span>${escapeHtml(th[state.lang])}</span>
+                </div>
+                <button class="explore-card-btn" data-clone-tpl="${idx}">+ ${state.lang === 'zh' ? '加入我的筆記本' : 'Add to My Notebooks'}</button>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    main.querySelectorAll('[data-clone-tpl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tpl = EXPLORE_TEMPLATES[Number(btn.getAttribute('data-clone-tpl'))];
+        const newNb = {
+          id: uid('nb'), name: tpl.name, desc: tpl.desc,
+          theme: tpl.theme, spine: tpl.spine, privacy: 'private'
+        };
+        data.notebooks.push(newNb);
+        tpl.sampleItems.forEach((s, i) => {
+          data.items.unshift({
+            id: uid('sp'), type: s.type, art: s.art, scope: 'me',
+            title: s.title, body: s.body || '', meta: s.meta ? { ...s.meta } : {},
+            checklist: s.checklist ? s.checklist.map(c => ({ ...c })) : [],
+            tags: s.tags ? [...s.tags] : [], notebooks: [newNb.id],
+            pinned: true, boardPos: { [newNb.id]: { x: 28 + i * 250, y: 50 + i * 16, r: i % 2 ? 1.5 : -1.5 } },
+            comments: [], createdAt: '剛剛'
+          });
+        });
+        saveData();
+        state.mode = 'notebook';
+        state.notebookId = newNb.id;
+        showToast(`已建立「${newNb.name}」`);
+        renderAll();
+      });
+    });
+  }
+
+  // ---------- Card Action Delegation ----------
+  function bindCardInteractions(root) {
+    root.querySelectorAll('[data-card-id]').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (card.dataset.justDragged === '1') {
+          card.dataset.justDragged = '0';
+          return;
+        }
+        const actEl = e.target.closest('[data-action]');
+        if (actEl) {
+          e.stopPropagation();
+          const act = actEl.getAttribute('data-action');
+          const id = actEl.getAttribute('data-id');
+          if (act === 'toggle-check') {
+            const idx = Number(actEl.getAttribute('data-idx'));
+            const item = data.items.find(i => i.id === id);
+            if (item && item.checklist && item.checklist[idx]) {
+              item.checklist[idx].done = !item.checklist[idx].done;
+              saveData();
+              renderAll();
+            }
+          } else if (act === 'toggle-status') {
+            const item = data.items.find(i => i.id === id);
+            if (item) {
+              item.statusDone = !item.statusDone;
+              saveData();
+              renderAll();
+            }
+          } else if (act === 'toggle-pin') {
+            const item = data.items.find(i => i.id === id);
+            if (item) {
+              item.pinned = !item.pinned;
+              saveData();
+              showToast(item.pinned ? '已釘選到軟木塞看板' : '已從看板移除');
+              renderAll();
+            }
+          } else if (act === 'tag') {
+            state.tagFilter = actEl.getAttribute('data-tag');
+            if (state.mode === 'notebooks' || state.mode === 'explore') state.mode = 'home';
+            renderAll();
+          }
+          return;
+        }
+        openSpringModal(card.getAttribute('data-card-id'));
+      });
+    });
+  }
+
+  // ---------- Pointer Drag-and-Drop for Virtual Corkboard ----------
+  function bindBoardDrag(root, boardKey) {
+    root.querySelectorAll('.board-card').forEach(card => {
+      let startX = 0, startY = 0, origX = 0, origY = 0, moved = false;
+      const onDown = (e) => {
+        if (e.target.closest('[data-action]')) return;
+        const pt = e.touches ? e.touches[0] : e;
+        startX = pt.clientX;
+        startY = pt.clientY;
+        origX = parseFloat(card.style.left) || 0;
+        origY = parseFloat(card.style.top) || 0;
+        moved = false;
+        card.classList.add('dragging');
+        const onMove = (ev) => {
+          const p = ev.touches ? ev.touches[0] : ev;
+          const dx = p.clientX - startX;
+          const dy = p.clientY - startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+          const nx = Math.max(8, origX + dx);
+          const ny = Math.max(36, origY + dy);
+          card.style.left = `${nx}px`;
+          card.style.top = `${ny}px`;
+        };
+        const onUp = () => {
+          card.classList.remove('dragging');
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          window.removeEventListener('touchmove', onMove);
+          window.removeEventListener('touchend', onUp);
+          if (moved) {
+            card.dataset.justDragged = '1';
+            const id = card.getAttribute('data-card-id');
+            const item = data.items.find(i => i.id === id);
+            if (item) {
+              if (!item.boardPos) item.boardPos = {};
+              const rotMatch = (card.style.transform || '').match(/rotate\((-?[\d.]+)deg\)/);
+              item.boardPos[boardKey] = {
+                x: Math.round(parseFloat(card.style.left)),
+                y: Math.round(parseFloat(card.style.top)),
+                r: rotMatch ? Number(rotMatch[1]) : 0
+              };
+              saveData();
+            }
+          }
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+        window.addEventListener('touchmove', onMove, { passive: true });
+        window.addEventListener('touchend', onUp);
+      };
+      card.addEventListener('mousedown', onDown);
+      card.addEventListener('touchstart', onDown, { passive: true });
+    });
+  }
+
+  // ---------- Quick-Add Picker Modal ----------
+  function openQuickAdd() {
+    const grid = document.getElementById('quickAddGrid');
+    grid.innerHTML = Object.keys(TYPES).map(k => {
+      const ty = TYPES[k];
+      return `<button class="qa-btn" data-qa-type="${k}">
+        <span class="qa-icon-circle" style="background:${ty.color};">${typeIconSvg(k, 20)}</span>
+        <span>${escapeHtml(ty[state.lang])}</span>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('[data-qa-type]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        closeModal('quickAddModal');
+        openSpringModal(null, btn.getAttribute('data-qa-type'));
+      });
+    });
+    openModal('quickAddModal');
+  }
+
+  // ---------- Spring Detail / Create / Edit Modal ----------
+  function openSpringModal(springId, defaultType = 'note') {
+    const existing = springId ? data.items.find(i => i.id === springId) : null;
+    state.editingSpringId = existing ? existing.id : null;
+    state.draftSpring = existing
+      ? JSON.parse(JSON.stringify(existing))
+      : {
+          id: null, type: defaultType, scope: 'me', title: '', body: '',
+          meta: defaultType === 'movie' ? { year: '2026', rating: 4 }
+            : defaultType === 'book' ? { author: '', rating: 4 }
+            : defaultType === 'recipe' ? { time: '20 分鐘' }
+            : defaultType === 'place' ? { address: '', rating: 4 }
+            : defaultType === 'product' ? { price: '' }
+            : defaultType === 'task' ? { due: '' }
+            : defaultType === 'bookmark' ? { url: '' } : {},
+          checklist: defaultType === 'checklist' ? [{ text: '', done: false }] : [],
+          tags: [], statusDone: false,
+          notebooks: state.mode === 'notebook' && state.notebookId ? [state.notebookId] : [],
+          pinned: state.view === 'board',
+          boardPos: {}, comments: [], createdAt: '剛剛'
+        };
+    renderSpringModalBody();
+    openModal('springModal');
+  }
+
+  function renderSpringModalBody() {
+    const d = state.draftSpring;
+    const ty = TYPES[d.type] || TYPES.note;
+    document.getElementById('springModalTitle').innerHTML = `
+      <span style="width:24px;height:24px;border-radius:3px;background:${ty.color};display:inline-flex;align-items:center;justify-content:center;">${typeIconSvg(d.type, 14)}</span>
+      <span>${state.editingSpringId ? escapeHtml(ty[state.lang]) : (state.lang === 'zh' ? '新增 ' + ty.zh : 'New ' + ty.en)}</span>
+    `;
+    document.getElementById('btnDeleteSpring').style.display = state.editingSpringId ? 'inline-flex' : 'none';
+    document.getElementById('btnTogglePinSpring').textContent = d.pinned ? t('btnUnpin') : t('btnPin');
+
+    const hasArt = ['recipe', 'movie', 'book', 'place', 'product', 'bookmark'].includes(d.type);
+    const body = document.getElementById('springModalBody');
+
+    let extraFields = '';
+    if (d.type === 'recipe') {
+      extraFields = `<div class="form-grid-2">
+        <div class="form-row"><label class="form-label">料理時間</label><input class="form-input" id="fMetaTime" value="${escapeHtml(d.meta?.time || '')}" placeholder="例如：20 分鐘"/></div>
+        <div class="form-row"><label class="form-label">份量</label><input class="form-input" id="fMetaServings" value="${escapeHtml(d.meta?.servings || '')}" placeholder="例如：2 人份"/></div>
+      </div>`;
+    } else if (d.type === 'movie') {
+      extraFields = `<div class="form-grid-2">
+        <div class="form-row"><label class="form-label">上映年份</label><input class="form-input" id="fMetaYear" value="${escapeHtml(d.meta?.year || '')}"/></div>
+        <div class="form-row"><label class="form-label">評分 (1–5)</label><select class="form-select" id="fMetaRating">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(d.meta?.rating)===n?'selected':''}>${'★'.repeat(n)}</option>`).join('')}</select></div>
+      </div>`;
+    } else if (d.type === 'book') {
+      extraFields = `<div class="form-grid-2">
+        <div class="form-row"><label class="form-label">作者</label><input class="form-input" id="fMetaAuthor" value="${escapeHtml(d.meta?.author || '')}"/></div>
+        <div class="form-row"><label class="form-label">評分 (1–5)</label><select class="form-select" id="fMetaRating">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(d.meta?.rating)===n?'selected':''}>${'★'.repeat(n)}</option>`).join('')}</select></div>
+      </div>`;
+    } else if (d.type === 'place') {
+      extraFields = `<div class="form-grid-2">
+        <div class="form-row"><label class="form-label">地址</label><input class="form-input" id="fMetaAddress" value="${escapeHtml(d.meta?.address || '')}"/></div>
+        <div class="form-row"><label class="form-label">評分 (1–5)</label><select class="form-select" id="fMetaRating">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(d.meta?.rating)===n?'selected':''}>${'★'.repeat(n)}</option>`).join('')}</select></div>
+      </div>`;
+    } else if (d.type === 'product') {
+      extraFields = `<div class="form-grid-2">
+        <div class="form-row"><label class="form-label">價格</label><input class="form-input" id="fMetaPrice" value="${escapeHtml(d.meta?.price || '')}" placeholder="NT$ 1,280"/></div>
+        <div class="form-row"><label class="form-label">商店 / 來源</label><input class="form-input" id="fMetaStore" value="${escapeHtml(d.meta?.store || '')}"/></div>
+      </div>`;
+    } else if (d.type === 'task') {
+      extraFields = `<div class="form-row"><label class="form-label">提醒 / 截止日期</label><input type="date" class="form-input" id="fMetaDue" value="${escapeHtml(d.meta?.due || '')}"/></div>`;
+    } else if (d.type === 'bookmark') {
+      extraFields = `<div class="form-row"><label class="form-label">網址</label><input type="url" class="form-input" id="fMetaUrl" value="${escapeHtml(d.meta?.url || '')}" placeholder="https://"/></div>`;
+    }
+
+    const showChecklist = ['checklist', 'recipe'].includes(d.type) || (d.checklist && d.checklist.length > 0);
+
+    body.innerHTML = `
+      ${hasArt ? `<div class="detail-banner-preview">${mediaArtSvg(d)}</div>` : ''}
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="form-label">類型</label>
+          <select id="fType" class="form-select">
+            ${Object.keys(TYPES).map(k => `<option value="${k}" ${d.type===k?'selected':''}>${escapeHtml(TYPES[k][state.lang])}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">狀態標籤</label>
+          <button type="button" id="fStatusBtn" class="status-toggle-pill ${d.statusDone ? 'done' : ''}" style="height:34px;justify-content:center;font-size:12px;">
+            ${d.statusDone ? '✓ ' + escapeHtml(ty.statusDone) : escapeHtml(ty.statusTodo)}
+          </button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">標題</label>
+        <input id="fTitle" class="form-input" type="text" value="${escapeHtml(d.title)}" placeholder="輸入標題..." />
+      </div>
+      ${extraFields}
+      <div class="form-row">
+        <label class="form-label">內容備註</label>
+        <textarea id="fBody" class="form-textarea" placeholder="記下詳細想法、步驟或備忘...">${escapeHtml(d.body)}</textarea>
+      </div>
+      ${showChecklist ? `
+        <div class="form-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="form-label">檢查清單 / 食材</label>
+            <button type="button" class="btn" id="btnAddCheckRow" style="padding:2px 8px;font-size:11px;">+ 新增項目</button>
+          </div>
+          <div class="cl-edit-list" id="clEditList">
+            ${(d.checklist || []).map((c, idx) => `
+              <div class="cl-edit-row">
+                <input type="checkbox" data-cl-chk="${idx}" ${c.done ? 'checked' : ''} />
+                <input type="text" data-cl-txt="${idx}" value="${escapeHtml(c.text)}" placeholder="清單項目..." />
+                <button type="button" class="cl-del-btn" data-cl-del="${idx}">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+      <div class="form-row">
+        <label class="form-label">收錄筆記本（可複選）</label>
+        <div class="nb-chip-select" id="fNbChips">
+          ${data.notebooks.map(nb => {
+            const sel = (d.notebooks || []).includes(nb.id);
+            return `<button type="button" class="nb-select-chip ${sel ? 'selected' : ''}" data-sel-nb="${escapeHtml(nb.id)}">
+              <span style="width:8px;height:12px;border-radius:1px;background:${escapeHtml(nb.spine || '#D98212')};display:inline-block;"></span>
+              ${escapeHtml(nb.name)}
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">標籤（以逗號分隔）</label>
+        <input id="fTags" class="form-input" type="text" value="${escapeHtml((d.tags || []).join(', '))}" placeholder="例如：靈感, 週末, 重要" />
+      </div>
+      ${state.editingSpringId ? `
+        <div class="comments-box">
+          <label class="form-label">留言備忘 (${(d.comments || []).length})</label>
+          <div id="fCommentsList" style="display:flex;flex-direction:column;gap:6px;">
+            ${(d.comments || []).map(cm => `
+              <div class="comment-item">
+                <div class="comment-meta"><strong>${escapeHtml(cm.author)}</strong> · ${escapeHtml(cm.date)}</div>
+                <div>${escapeHtml(cm.text)}</div>
+              </div>
+            `).join('') || `<span style="font-size:12px;color:#84888E;">目前還沒有留言。</span>`}
+          </div>
+          <div class="comment-add-row">
+            <input id="fNewComment" class="form-input" type="text" placeholder="寫一則備忘留言..." />
+            <button type="button" class="btn" id="btnAddComment">送出</button>
+          </div>
+        </div>
+      ` : ''}
+    `;
+
+    // Bind live draft updates
+    const syncText = () => {
+      d.title = document.getElementById('fTitle').value;
+      d.body = document.getElementById('fBody').value;
+      d.tags = document.getElementById('fTags').value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+      if (!d.meta) d.meta = {};
+      const g = (id) => document.getElementById(id);
+      if (g('fMetaTime')) d.meta.time = g('fMetaTime').value;
+      if (g('fMetaServings')) d.meta.servings = g('fMetaServings').value;
+      if (g('fMetaYear')) d.meta.year = g('fMetaYear').value;
+      if (g('fMetaRating')) d.meta.rating = Number(g('fMetaRating').value);
+      if (g('fMetaAuthor')) d.meta.author = g('fMetaAuthor').value;
+      if (g('fMetaAddress')) d.meta.address = g('fMetaAddress').value;
+      if (g('fMetaPrice')) d.meta.price = g('fMetaPrice').value;
+      if (g('fMetaStore')) d.meta.store = g('fMetaStore').value;
+      if (g('fMetaDue')) d.meta.due = g('fMetaDue').value;
+      if (g('fMetaUrl')) d.meta.url = g('fMetaUrl').value;
+    };
+
+    document.getElementById('fType').addEventListener('change', (e) => {
+      syncText();
+      d.type = e.target.value;
+      if (d.type === 'checklist' && (!d.checklist || !d.checklist.length)) {
+        d.checklist = [{ text: '', done: false }];
+      }
+      renderSpringModalBody();
+    });
+
+    document.getElementById('fStatusBtn').addEventListener('click', () => {
+      syncText();
+      d.statusDone = !d.statusDone;
+      renderSpringModalBody();
+    });
+
+    body.querySelectorAll('[data-sel-nb]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nid = btn.getAttribute('data-sel-nb');
+        if (!d.notebooks) d.notebooks = [];
+        const idx = d.notebooks.indexOf(nid);
+        if (idx >= 0) d.notebooks.splice(idx, 1);
+        else d.notebooks.push(nid);
+        btn.classList.toggle('selected');
+      });
+    });
+
+    if (document.getElementById('btnAddCheckRow')) {
+      document.getElementById('btnAddCheckRow').addEventListener('click', () => {
+        syncText();
+        if (!d.checklist) d.checklist = [];
+        d.checklist.push({ text: '', done: false });
+        renderSpringModalBody();
+      });
+      body.querySelectorAll('[data-cl-chk]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          d.checklist[Number(chk.getAttribute('data-cl-chk'))].done = chk.checked;
+        });
+      });
+      body.querySelectorAll('[data-cl-txt]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          d.checklist[Number(inp.getAttribute('data-cl-txt'))].text = inp.value;
+        });
+      });
+      body.querySelectorAll('[data-cl-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          syncText();
+          d.checklist.splice(Number(btn.getAttribute('data-cl-del')), 1);
+          renderSpringModalBody();
+        });
+      });
+    }
+
+    if (document.getElementById('btnAddComment')) {
+      document.getElementById('btnAddComment').addEventListener('click', () => {
+        const inp = document.getElementById('fNewComment');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        syncText();
+        if (!d.comments) d.comments = [];
+        d.comments.push({ author: state.lang === 'zh' ? '自己' : 'Me', text: txt, date: '剛剛' });
+        inp.value = '';
+        renderSpringModalBody();
+      });
+    }
+
+    state.syncSpringDraft = syncText;
+  }
+
+  function saveSpringDraft() {
+    if (state.syncSpringDraft) state.syncSpringDraft();
+    const d = state.draftSpring;
+    if (!d.title.trim()) {
+      d.title = d.body.trim().slice(0, 24) || (state.lang === 'zh' ? '未命名筆記' : 'Untitled');
+    }
+    if (d.checklist) {
+      d.checklist = d.checklist.filter(c => c.text.trim() !== '');
+    }
+    if (state.editingSpringId) {
+      const idx = data.items.findIndex(i => i.id === state.editingSpringId);
+      if (idx >= 0) data.items[idx] = d;
+      showToast('已更新 Spring');
+    } else {
+      d.id = uid('sp');
+      d.createdAt = '剛剛';
+      data.items.unshift(d);
+      showToast('已儲存新 Spring');
+    }
+    saveData();
+    closeModal('springModal');
+    renderAll();
+  }
+
+  // ---------- Notebook Modal ----------
+  function openNotebookModal(nbId) {
+    const existing = nbId ? data.notebooks.find(n => n.id === nbId) : null;
+    state.editingNotebookId = existing ? existing.id : null;
+    state.selectedNbTheme = existing ? existing.theme : 'cork';
+
+    document.getElementById('nbModalTitle').textContent = existing
+      ? (state.lang === 'zh' ? '自訂筆記本與材質主題' : 'Customize Notebook')
+      : (state.lang === 'zh' ? '建立新筆記本' : 'Create New Notebook');
+    document.getElementById('nbInputName').value = existing ? existing.name : '';
+    document.getElementById('nbInputDesc').value = existing ? existing.desc : '';
+    document.getElementById('nbInputPrivacy').value = existing ? existing.privacy : 'private';
+    document.getElementById('nbInputSpine').value = existing ? (existing.spine || '#D98212') : THEMES.cork.spine;
+    document.getElementById('btnDeleteNotebook').style.display = existing ? 'inline-flex' : 'none';
+
+    renderThemeSwatches();
+    openModal('notebookModal');
+  }
+
+  function renderThemeSwatches() {
+    const grid = document.getElementById('nbThemeGrid');
+    grid.innerHTML = Object.keys(THEMES).map(k => {
+      const th = THEMES[k];
+      return `<button type="button" class="theme-swatch-btn ${state.selectedNbTheme === k ? 'selected' : ''}" data-theme-k="${k}">
+        <span class="theme-swatch-preview ${th.cls}" style="border-left-color:${th.spine};"></span>
+        <span class="theme-swatch-name">${escapeHtml(th[state.lang])}</span>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('[data-theme-k]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.getAttribute('data-theme-k');
+        state.selectedNbTheme = k;
+        document.getElementById('nbInputSpine').value = THEMES[k].spine;
+        renderThemeSwatches();
+      });
+    });
+  }
+
+  // ---------- Helpers ----------
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function closeMobileDrawer() {
+    state.drawerOpenMobile = false;
+    document.getElementById('sidebar').classList.remove('open-mobile');
+    document.getElementById('drawerBackdrop').classList.remove('open');
+  }
+
+  function darken(hex, pct) {
+    const num = parseInt(hex.replace('#', ''), 16);
+    const r = Math.max(0, ((num >> 16) & 255) - pct);
+    const g = Math.max(0, ((num >> 8) & 255) - pct);
+    const b = Math.max(0, (num & 255) - pct);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // ---------- Wire Up Events ----------
+  document.getElementById('btnDrawer').addEventListener('click', () => {
+    const isCompact = window.innerWidth <= 820 || state.phoneMode;
+    if (isCompact) {
+      state.drawerOpenMobile = !state.drawerOpenMobile;
+      document.getElementById('sidebar').classList.toggle('open-mobile', state.drawerOpenMobile);
+      document.getElementById('drawerBackdrop').classList.toggle('open', state.drawerOpenMobile);
+    } else {
+      state.drawerCollapsed = !state.drawerCollapsed;
+      document.getElementById('sidebar').classList.toggle('collapsed', state.drawerCollapsed);
+    }
+  });
+  document.getElementById('drawerBackdrop').addEventListener('click', closeMobileDrawer);
+
+  document.getElementById('btnBrandHome').addEventListener('click', () => {
+    state.mode = 'home'; state.activity = null; state.tagFilter = null; renderAll();
+  });
+
+  document.querySelectorAll('.top-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      state.mode = tab.getAttribute('data-tab');
+      state.activity = null;
+      state.tagFilter = null;
+      renderAll();
+    });
+  });
+
+  document.getElementById('mobileViewSelect').addEventListener('click', () => {
+    // Open drawer for easy switching on phone
+    state.drawerOpenMobile = true;
+    document.getElementById('sidebar').classList.add('open-mobile');
+    document.getElementById('drawerBackdrop').classList.add('open');
+  });
+
+  document.querySelectorAll('.drawer-item[data-nav]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.mode = btn.getAttribute('data-nav');
+      state.activity = null;
+      state.tagFilter = null;
+      closeMobileDrawer();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('.drawer-item[data-activity]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const act = btn.getAttribute('data-activity');
+      state.mode = 'home';
+      state.activity = state.activity === act ? null : act;
+      state.tagFilter = null;
+      closeMobileDrawer();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('.scope-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.scope = btn.getAttribute('data-scope');
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.getAttribute('data-view');
+      renderAll();
+    });
+  });
+
+  // Search sync (top bar + drawer)
+  const syncSearch = (val) => {
+    state.query = val;
+    document.getElementById('drawerSearchInput').value = val;
+    document.getElementById('topSearchInput').value = val;
+    document.getElementById('drawerSearchClear').classList.toggle('show', !!val);
+    if (val && (state.mode === 'notebooks' || state.mode === 'explore')) {
+      state.mode = 'home';
+    }
+    renderAll();
+  };
+  document.getElementById('drawerSearchInput').addEventListener('input', e => syncSearch(e.target.value));
+  document.getElementById('topSearchInput').addEventListener('input', e => syncSearch(e.target.value));
+  document.getElementById('drawerSearchClear').addEventListener('click', () => syncSearch(''));
+
+  document.getElementById('btnTopSearch').addEventListener('click', () => {
+    document.getElementById('topbar').classList.add('searching');
+    setTimeout(() => document.getElementById('topSearchInput').focus(), 20);
+  });
+  document.getElementById('btnCloseSearch').addEventListener('click', () => {
+    document.getElementById('topbar').classList.remove('searching');
+  });
+
+  // Phone Frame Preview Toggle
+  document.getElementById('btnPhoneToggle').addEventListener('click', (e) => {
+    state.phoneMode = !state.phoneMode;
+    document.getElementById('viewportHost').classList.toggle('phone-mode', state.phoneMode);
+    e.currentTarget.classList.toggle('active', state.phoneMode);
+    closeMobileDrawer();
+    showToast(state.phoneMode ? '已切換為 Android 手機外框預覽' : '已切換為全螢幕網頁模式');
+    renderAll();
+  });
+
+  document.getElementById('andBack').addEventListener('click', () => {
+    if (state.mode === 'notebook') { state.mode = 'notebooks'; renderAll(); }
+    else { state.mode = 'home'; state.activity = null; renderAll(); }
+  });
+  document.getElementById('andHome').addEventListener('click', () => { state.mode = 'home'; state.activity = null; renderAll(); });
+  document.getElementById('andRecent').addEventListener('click', () => { state.mode = 'notebooks'; renderAll(); });
+
+  // Iconic Yellow "+" Button
+  document.getElementById('btnQuickAdd').addEventListener('click', openQuickAdd);
+  document.getElementById('btnQaNewNotebook').addEventListener('click', () => {
+    closeModal('quickAddModal');
+    openNotebookModal(null);
+  });
+  document.getElementById('btnDrawerNewNb').addEventListener('click', () => {
+    closeMobileDrawer();
+    openNotebookModal(null);
+  });
+
+  // Spring modal buttons
+  document.getElementById('btnSaveSpring').addEventListener('click', saveSpringDraft);
+  document.getElementById('btnTogglePinSpring').addEventListener('click', () => {
+    state.draftSpring.pinned = !state.draftSpring.pinned;
+    document.getElementById('btnTogglePinSpring').textContent = state.draftSpring.pinned ? t('btnUnpin') : t('btnPin');
+  });
+  document.getElementById('btnDeleteSpring').addEventListener('click', () => {
+    if (!state.editingSpringId) return;
+    const zh = state.lang === 'zh';
+    openConfirmAction({
+      title: zh ? '刪除 Spring' : 'Delete Spring',
+      message: zh ? '確定要刪除這則筆記嗎？此操作無法復原。' : 'Delete this Spring? This cannot be undone.',
+      okText: zh ? '確定刪除' : 'Delete',
+      onConfirm: () => {
+        data.items = data.items.filter(i => i.id !== state.editingSpringId);
+        saveData();
+        closeModal('springModal');
+        showToast(zh ? '已刪除 Spring' : 'Spring deleted');
+        renderAll();
+      }
+    });
+  });
+
+  // Notebook modal buttons
+  document.getElementById('btnSaveNotebook').addEventListener('click', () => {
+    const name = document.getElementById('nbInputName').value.trim() || (state.lang === 'zh' ? '未命名筆記本' : 'Untitled Notebook');
+    const desc = document.getElementById('nbInputDesc').value.trim();
+    const privacy = document.getElementById('nbInputPrivacy').value;
+    const spine = document.getElementById('nbInputSpine').value;
+    if (state.editingNotebookId) {
+      const nb = data.notebooks.find(n => n.id === state.editingNotebookId);
+      if (nb) {
+        nb.name = name; nb.desc = desc; nb.privacy = privacy; nb.spine = spine; nb.theme = state.selectedNbTheme;
+      }
+      showToast(`已更新「${name}」`);
+    } else {
+      const newNb = { id: uid('nb'), name, desc, privacy, spine, theme: state.selectedNbTheme };
+      data.notebooks.push(newNb);
+      state.mode = 'notebook';
+      state.notebookId = newNb.id;
+      showToast(`已建立「${name}」`);
+    }
+    saveData();
+    closeModal('notebookModal');
+    renderAll();
+  });
+
+  document.getElementById('btnDeleteNotebook').addEventListener('click', () => {
+    if (!state.editingNotebookId) return;
+    const zh = state.lang === 'zh';
+    openConfirmAction({
+      title: zh ? '刪除筆記本' : 'Delete Notebook',
+      message: zh ? '確定要刪除這本筆記本嗎？裡面的內容會保留在「未分類」。' : 'Delete this notebook? Its Springs will stay in Unfiled.',
+      okText: zh ? '確定刪除' : 'Delete',
+      onConfirm: () => {
+    const nid = state.editingNotebookId;
+    data.notebooks = data.notebooks.filter(n => n.id !== nid);
+    data.items.forEach(it => {
+      if (it.notebooks) it.notebooks = it.notebooks.filter(id => id !== nid);
+    });
+    if (state.notebookId === nid) state.mode = 'notebooks';
+    saveData();
+    closeModal('notebookModal');
+    showToast(zh ? '已刪除筆記本（內容保留於未分類）' : 'Notebook deleted (Springs kept in Unfiled)');
+    renderAll();
+      }
+    });
+  });
+
+  // Modal close handlers
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(bd => {
+    bd.addEventListener('click', (e) => {
+      if (e.target === bd) bd.classList.remove('open');
+    });
+  });
+
+  // Drawer footer tools
+  document.getElementById('btnLangToggle').addEventListener('click', () => {
+    state.lang = state.lang === 'zh' ? 'en' : 'zh';
+    data.lang = state.lang;
+    saveData();
+    renderAll();
+    showToast(state.lang === 'zh' ? '已切換為繁體中文' : 'Switched to English');
+  });
+
+  document.getElementById('btnExportJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'springpad-backup.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast('已匯出 JSON 備份檔');
+  });
+
+  document.getElementById('btnImportJson').addEventListener('click', () => {
+    document.getElementById('importFileInput').click();
+  });
+
+  document.getElementById('importFileInput').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const zh = state.lang === 'zh';
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const imported = normalizeData(JSON.parse(String(reader.result)));
+        if (!imported) {
+          showToast(zh ? '檔案格式不正確' : 'Invalid backup file');
+          return;
+        }
+        openConfirmAction({
+          title: zh ? '匯入備份資料' : 'Import Backup',
+          message: zh
+            ? `將以備份中的 ${imported.notebooks.length} 本筆記本、${imported.items.length} 則 Springs 取代目前資料，確定要繼續嗎？`
+            : `Replace current data with ${imported.notebooks.length} notebooks and ${imported.items.length} Springs from the backup?`,
+          okText: zh ? '確定匯入' : 'Import',
+          onConfirm: () => {
+            data = imported;
+            state.lang = data.lang;
+            const saved = saveData();
+            state.mode = 'home'; state.activity = null; state.tagFilter = null; state.query = '';
+            renderAll();
+            if (saved) showToast(zh ? '已成功匯入備份資料' : 'Backup imported');
+          }
+        });
+      } catch (err) {
+        showToast(zh ? '讀取檔案失敗' : 'Could not read the file');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btnConfirmOk').addEventListener('click', () => {
+    const action = confirmAction;
+    confirmAction = null;
+    closeModal('confirmModal');
+    if (action) action();
+  });
+
+  document.getElementById('btnResetDemo').addEventListener('click', () => {
+    const zh = state.lang === 'zh';
+    openConfirmAction({
+      title: zh ? '重設範例資料' : 'Reset Demo Data',
+      message: zh ? '確定要重設為初始範例資料嗎？目前的筆記本與 Springs 將被覆蓋，此操作無法復原。'
+                  : 'Reset to the demo data? Your current notebooks and Springs will be replaced. This cannot be undone.',
+      okText: zh ? '確定重設' : 'Reset',
+      onConfirm: () => {
+        const lang = state.lang;
+        data = createDefaultData();
+        data.lang = lang;
+        saveData();
+        state.mode = 'home'; state.activity = null; state.tagFilter = null; state.query = '';
+        showToast(zh ? '已重設為經典範例資料' : 'Demo data restored');
+        renderAll();
+      }
+    });
+  });
+
+  // Live clock for decorative Android frame status bar
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('phoneClock').textContent = `${hh}:${mm}`;
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  // Initial keyboard Esc close
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    }
+  });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // Boot!
+  renderAll();
+})();
+</script>
+</body>
+</html>
