@@ -1,0 +1,15 @@
+{
+  "name": "棠的開發項目",
+  "short_name": "開發項目",
+  "description": "棠的自建網頁應用入口：Planner Pro、Things、Springpad、新蛋日記",
+  "lang": "zh-Hant",
+  "id": "/web-app/",
+  "start_url": "./index.html",
+  "scope": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF8F2",
+  "theme_color": "#26221C",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
