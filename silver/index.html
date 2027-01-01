@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>白銀儀表板</title>
+<meta name="theme-color" content="#0B1220">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#E7EDF5;min-height:100dvh;
+background:radial-gradient(800px 460px at 90% -10%,rgba(148,163,184,.22),transparent 60%),linear-gradient(180deg,#111C2E,#0B1220);
+padding:26px 16px calc(26px + env(safe-area-inset-bottom))}
+.wrap{max-width:620px;margin:0 auto}
+.eyebrow{font-size:11.5px;letter-spacing:.35em;color:#8FA3BC;font-weight:700}
+h1{font-size:24px;font-weight:800;margin:6px 0 2px}
+.asof{font-size:12.5px;color:#7E93AD;margin-bottom:16px}
+.hero{background:linear-gradient(145deg,rgba(30,41,59,.95),rgba(15,23,42,.95));border:1px solid rgba(148,163,184,.25);border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.lightrow{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.light{width:16px;height:16px;border-radius:50%;background:#F59E0B;box-shadow:0 0 14px rgba(245,158,11,.8);flex:0 0 auto}
+.lighttxt{font-size:13.5px;font-weight:700;color:#FCD34D}
+.price{font-size:52px;font-weight:800;letter-spacing:-.01em;line-height:1.05;font-variant-numeric:tabular-nums}
+.price small{font-size:17px;color:#8FA3BC;font-weight:600}
+.chg{font-size:16px;font-weight:750;margin-top:4px}
+.up{color:#34D399}.down{color:#F87171}
+.basis{font-size:12px;color:#7E93AD;margin-top:6px;line-height:1.6}
+.verdict{margin-top:16px;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);border-radius:16px;padding:14px 16px;font-size:15.5px;line-height:1.7}
+.verdict b{color:#FCD34D}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mini{background:rgba(30,41,59,.75);border:1px solid rgba(148,163,184,.18);border-radius:20px;padding:16px}
+.mini .k{font-size:12px;color:#8FA3BC;font-weight:700;letter-spacing:.06em}
+.mini .v{font-size:27px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}
+.mini .d{font-size:12.5px;color:#93A8C0;line-height:1.55;margin-top:4px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;color:#CBD5E1;border:1px dashed #64748B;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+details{margin-top:12px;background:rgba(30,41,59,.6);border:1px solid rgba(148,163,184,.16);border-radius:20px;padding:4px 18px}
+summary{cursor:pointer;font-size:15.5px;font-weight:750;padding:14px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';float:right;color:#8FA3BC}
+details[open] summary::after{content:'－'}
+.body{padding:0 0 16px;font-size:13.5px;line-height:1.8;color:#C4D2E2}
+.body b{color:#E7EDF5}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(148,163,184,.12)}
+.row:last-child{border-bottom:none}
+.row .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:18px;font-size:11.5px;color:#64748B;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">SILVER · Muse 精簡版</div>
+<h1>白銀儀表板</h1>
+<div class="asof">資料截至 2026-12-31 美盤年終收盤 · 2027-01-01 元旦休市</div>
+
+<div class="hero">
+  <div class="lightrow"><span class="light"></span><span class="lighttxt">黃燈警戒 — 單日反彈，趨勢未確認</span></div>
+  <div class="price">42.442 <small>USD/oz</small></div>
+  <div class="chg up">▲ +5.38%（12/31 單日）</div>
+  <div class="basis">COMEX 近月結算口徑，12/18 以來最高；2026 全年 -39.48%，1981 年以來最大年度跌幅。倫敦／現貨口徑全年約 -42%，口徑不同不可混用。</div>
+  <div class="verdict"><b>一句話判讀：</b>年終強彈守住 40 美元，但先不解讀為反轉；真正的檢驗在 1/8–14 指數再平衡買盤進場時，價格、未平倉與庫存是否同步轉向。</div>
+</div>
+
+<div class="grid">
+  <div class="mini"><div class="k">金銀比 GSR</div><div class="v">84.5</div><div class="d">黃金 3,584.70 ÷ 白銀 42.442（同口徑結算換算）。仍在高位，白銀相對便宜。</div></div>
+  <div class="mini"><div class="k">再平衡檢驗窗</div><div class="v">1/8–14</div><div class="d">被動買盤估計 8,500–14,414 口（JPM／Citi，不同估計日與價格基礎）。</div></div>
+  <div class="mini"><div class="k">COMEX 註冊庫存<span class="tag">未驗</span></div><div class="v">7,217 萬 oz</div><div class="d">Gemini 報告稱近 30 日 -25.9%。庫存外流，原因待辨，不等於實物緊俏。</div></div>
+  <div class="mini"><div class="k">1M 租賃利率<span class="tag">未驗</span></div><div class="v">≈5.0%</div><div class="d">Gemini 以 COMEX 隱含模型估算，無 LBMA 即時定盤。展期成本高。</div></div>
+</div>
+
+<details>
+<summary>ETF／金融傳導（摺疊）</summary>
+<div class="body">
+<div class="row"><span>SLV 持倉<span class="tag">未驗</span></span><span class="r">5.044 億 oz</span></div>
+<div class="row"><span>SLV MoM／QoQ<span class="tag">未驗</span></span><span class="r">+1.57%／+7.82%</span></div>
+<div class="row"><span>12 月淨申購<span class="tag">未驗</span></span><span class="r">+780 萬 oz</span></div>
+<div class="row"><span>市價溢價<span class="tag">未驗</span></span><span class="r">+0.11%</span></div>
+<div class="row"><span>COMEX 未平倉<span class="tag">未驗</span></span><span class="r">116,000 口</span></div>
+<div class="row"><span>COT 管理基金<span class="tag">未驗</span></span><span class="r">淨空 -3,259 口</span></div>
+<p style="margin-top:8px">以上為 Gemini 2026-12-31 報告數字，老奴尚未逐項查核官方來源，故標示未驗；查核後會移除標籤。</p>
+</div>
+</details>
+
+<details>
+<summary>多市場價格（摺疊）</summary>
+<div class="body">
+<div class="row"><span>COMEX 近月結算（12/31）</span><span class="r">$42.442</span></div>
+<div class="row"><span>黃金結算（12/31）</span><span class="r">$3,584.70（+1.82%）</span></div>
+<div class="row"><span>XAG/USD 現貨指示（12/30）<span class="tag">未驗</span></span><span class="r">$40.53</span></div>
+<div class="row"><span>上海 SGE（12/30）<span class="tag">未驗</span></span><span class="r">9,880 RMB/kg</span></div>
+<div class="row"><span>上海扣稅溢價<span class="tag">未驗</span></span><span class="r">約 +0.27%</span></div>
+<p style="margin-top:8px">不同市場、不同時間的報價不可假裝同步比較；上海溢價含增值稅與規格差異，非無風險套利。</p>
+</div>
+</details>
+
+<details>
+<summary>背景與風險（摺疊）</summary>
+<div class="body">
+<p><b>壓制因素：</b>聯準會 12 月會議紀要偏鷹、市場預期 2027 年可能再升息、美元走強（DXY 約 106.4–107.0）、美債 10 年期殖利率約 5.06%。</p>
+<p><b>支撐因素：</b>太陽能銀漿與 AI／半導體用銀的實物需求、ETF 持倉高位、管理基金極端淨空的回補潛力。</p>
+<p><b>判讀紀律：</b>庫存下降只稱「庫存外流」，須以上海溢價、融資成本、TIPS 實際利率與 DXY 分辨原因；單日反彈不解讀為反轉。</p>
+</div>
+</details>
+
+<footer>Muse 精簡版設計：第一屏只給價格、燈號與一句話判讀，其餘摺疊；未查核數據一律標示「未驗」。數據更新由老奴查核後推送，本頁不自動抓取即時報價。</footer>
+</div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
