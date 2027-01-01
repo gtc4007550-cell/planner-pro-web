@@ -1,6 +1,6 @@
 # Springpad Classic 經典介面重製版（PWA）
 
-**網站：** https://gtc4007550-cell.github.io/planner-pro-web/springpad/
+**網站：** https://gtc4007550-cell.github.io/web-app/springpad/
 
 忠實重現 2013–2014 年 Springpad 4.5.7 經典 Android 介面的網頁版筆記與收集簿工具。支援筆記、清單、待辦、食譜、電影、書籍、地點、商品與書籤，資料儲存在瀏覽器本機（`localStorage`），可匯出／匯入 JSON 備份，並可加到主畫面離線使用。
 

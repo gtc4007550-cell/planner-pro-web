@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>新蛋日記 — 安靜、私密的數位子彈筆記</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,7 +62,7 @@
     .app-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 20px 18px calc(64px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -671,8 +671,12 @@
     .hidden { display: none !important; }
   </style>
   <meta name="theme-color" content="#D99B26" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="新蛋日記" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
 </head>
 <body>
   <div class="app-shell">

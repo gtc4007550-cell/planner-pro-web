@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#0F766E">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="備份中心">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#17302C;min-height:100dvh;
@@ -48,6 +52,7 @@ input[type=file]{display:none}
 <input type="file" id="fileInput" accept=".json,application/json">
 <div class="warn">還原會覆蓋目前各應用的資料，執行前會再次確認並顯示備份內容。建議還原前先匯出目前資料留底。</div>
 <p class="note">備份範圍：Planner Pro、Things、Springpad、新蛋日記的本機資料（同網域 localStorage），以及其他同網域儲存鍵。TiddlyWiki 預覽為單檔筆記，不在此範圍。備份檔為 JSON 格式，請妥善保存，勿分享給他人。</p>
+<p class="note" style="text-align:center;margin-top:12px"><a href="../" style="color:#0F766E;text-decoration:none;font-weight:700">← 返回開發項目</a></p>
 </div>
 <script>
 const APPS=[
@@ -100,10 +105,11 @@ fileInput.onchange=async()=>{
   const when=payload.exportedAt?new Date(payload.exportedAt).toLocaleString('zh-TW'):'未知時間';
   const appNames=APPS.filter(a=>a.keys.some(k=>k in payload.data)).map(a=>a.name).join('、')||'（無已知應用）';
   if(!confirm('確定要還原這份備份嗎？\n\n備份時間：'+when+'\n包含應用：'+appNames+'\n儲存鍵：'+keys.length+' 個\n\n還原會覆蓋目前資料，無法復原。'))return;
-  let ok=0;
-  for(const k of keys){try{localStorage.setItem(k,payload.data[k]);ok++}catch(e){}}
+  let ok=0,quotaErr=false;
+  for(const k of keys){try{localStorage.setItem(k,payload.data[k]);ok++}catch(e){if(e&&e.name==='QuotaExceededError')quotaErr=true}}
   render();
-  showMsg('還原完成：寫入 '+ok+' / '+keys.length+' 個儲存鍵。請重新開啟各應用確認資料。',ok===keys.length);
+  const extra=ok===keys.length?'':(quotaErr?'（部分寫入失敗，可能已達瀏覽器約 5 MB 儲存上限）':'（部分寫入失敗，請確認瀏覽器儲存空間與權限）');
+  showMsg('還原完成：寫入 '+ok+' / '+keys.length+' 個儲存鍵'+extra+'。請重新開啟各應用確認資料。',ok===keys.length);
 };
 render();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}

@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#0B1220">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="白銀儀表板">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#E7EDF5;min-height:100dvh;
@@ -101,7 +105,7 @@ footer{margin-top:18px;font-size:11.5px;color:#64748B;line-height:1.7}
 </div>
 </details>
 
-<footer>Muse 精簡版設計：第一屏只給價格、燈號與一句話判讀，其餘摺疊；未查核數據一律標示「未驗」。數據更新由老奴查核後推送，本頁不自動抓取即時報價。</footer>
+<footer>Muse 精簡版設計：第一屏只給價格、燈號與一句話判讀，其餘摺疊；未查核數據一律標示「未驗」。數據更新由老奴查核後推送，本頁不自動抓取即時報價。<br><a href="../" style="color:#93A8C0;text-decoration:none;display:inline-block;margin-top:8px">← 返回開發項目</a></footer>
 </div>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}

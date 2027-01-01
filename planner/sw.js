@@ -1,8 +1,10 @@
-const CACHE_NAME = 'planner-pro-pwa-v4';
+const CACHE_PREFIX = 'planner-pro-pwa-';
+const CACHE_NAME = 'planner-pro-pwa-v5';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
+  './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
@@ -21,7 +23,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys
+          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
