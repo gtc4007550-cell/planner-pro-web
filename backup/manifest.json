@@ -1,0 +1,13 @@
+{
+  "name": "備份中心",
+  "short_name": "備份中心",
+  "description": "一鍵匯出與還原所有 web-app 應用資料",
+  "lang": "zh-Hant",
+  "id": "/web-app/backup/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E6F7F4",
+  "theme_color": "#0F766E",
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>備份中心</title>
+<meta name="theme-color" content="#0F766E">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#17302C;min-height:100dvh;
+background:radial-gradient(800px 460px at 90% -10%,rgba(20,184,166,.18),transparent 60%),linear-gradient(180deg,#F2FAF8,#E6F3F0);
+padding:30px 18px calc(30px + env(safe-area-inset-bottom))}
+.wrap{max-width:620px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.35em;color:#0F766E;font-weight:700}
+h1{font-size:30px;font-weight:800;margin:8px 0 6px}
+.sub{color:#5F7A74;font-size:14px;line-height:1.65;margin-bottom:22px}
+.card{background:rgba(255,255,255,.9);border:1px solid rgba(15,118,110,.14);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(15,80,70,.07)}
+.app{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #E3EFEc}
+.app:last-child{border-bottom:none}
+.dot{flex:0 0 46px;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px}
+.name{font-weight:750;font-size:16px}
+.meta{font-size:12.5px;color:#7A948E;margin-top:2px}
+.size{margin-left:auto;text-align:right;font-weight:700;color:#0F766E;font-size:14px;white-space:nowrap}
+.size small{display:block;font-weight:400;color:#93ACA6;font-size:11.5px}
+button{width:100%;border:none;border-radius:16px;padding:16px;font-size:16.5px;font-weight:750;cursor:pointer;min-height:54px}
+button:active{transform:scale(.985)}
+.primary{background:linear-gradient(135deg,#14B8A6,#0F766E);color:#fff;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+.secondary{background:#fff;color:#0F766E;border:1.5px solid #99D8CE;margin-top:10px}
+.note{font-size:12.5px;color:#7A948E;line-height:1.7;margin-top:16px}
+.warn{background:#FFF7E6;border:1px solid #F0D9A8;color:#7A5B14;border-radius:16px;padding:14px 16px;font-size:13px;line-height:1.65;margin-bottom:14px}
+#msg{display:none;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.6;margin-bottom:14px}
+#msg.ok{display:block;background:#E4F4EA;color:#1E6B3E}
+#msg.err{display:block;background:#FDECEC;color:#9B2C2C}
+input[type=file]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">BACKUP</div>
+<h1>備份中心</h1>
+<p class="sub">所有應用的資料都存在這支手機的瀏覽器裡。定期匯出備份檔保存，換手機或清除瀏覽器資料時，用還原功能一鍵回復。</p>
+<div id="msg"></div>
+<div class="card" id="apps"></div>
+<button class="primary" id="exportBtn">⬇ 匯出全部備份</button>
+<button class="secondary" id="importBtn">⬆ 從備份檔還原</button>
+<input type="file" id="fileInput" accept=".json,application/json">
+<div class="warn">還原會覆蓋目前各應用的資料，執行前會再次確認並顯示備份內容。建議還原前先匯出目前資料留底。</div>
+<p class="note">備份範圍：Planner Pro、Things、Springpad、新蛋日記的本機資料（同網域 localStorage），以及其他同網域儲存鍵。TiddlyWiki 預覽為單檔筆記，不在此範圍。備份檔為 JSON 格式，請妥善保存，勿分享給他人。</p>
+</div>
+<script>
+const APPS=[
+ {name:'Planner Pro',keys:['planner_pro_web_v2','planner_pro_web_v1'],color:'linear-gradient(135deg,#8B5CF6,#6D28D9)',glyph:'📅'},
+ {name:'Things',keys:['things_zh_v1'],color:'linear-gradient(135deg,#3B82F6,#1D4ED8)',glyph:'✓'},
+ {name:'Springpad',keys:['springpad_classic_v45_data'],color:'linear-gradient(135deg,#FBBF24,#F59E0B)',glyph:'📒'},
+ {name:'新蛋日記',keys:['new_egg_journal_v1'],color:'linear-gradient(135deg,#FFF6E5,#FDE9C8)',glyph:'🍳'}
+];
+function fmt(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(2)+' MB'}
+function collect(){
+  const data={};let total=0;
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const v=localStorage.getItem(k);data[k]=v;total+=k.length+(v?v.length:0)}
+  return {data,total};
+}
+function render(){
+  const {data}=collect();const known=new Set(APPS.flatMap(a=>a.keys));
+  let html='';
+  for(const a of APPS){
+    let size=0,found=0;
+    for(const k of a.keys){if(k in data){found++;size+=k.length+data[k].length}}
+    html+='<div class="app"><div class="dot" style="background:'+a.color+'">'+a.glyph+'</div><div><div class="name">'+a.name+'</div><div class="meta">'+(found?'已偵測到資料':'尚無資料（未使用或已清除）')+'</div></div><div class="size">'+fmt(size)+'<small>'+found+' 個儲存鍵</small></div></div>';
+  }
+  const others=Object.keys(data).filter(k=>!known.has(k));
+  if(others.length){
+    let size=0;for(const k of others)size+=k.length+data[k].length;
+    html+='<div class="app"><div class="dot" style="background:#94A3B8">…</div><div><div class="name">其他同網域資料</div><div class="meta">'+others.length+' 個儲存鍵，一併備份</div></div><div class="size">'+fmt(size)+'</div></div>';
+  }
+  document.getElementById('apps').innerHTML=html;
+}
+function showMsg(text,ok){const m=document.getElementById('msg');m.textContent=text;m.className=ok?'ok':'err';m.scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('exportBtn').onclick=()=>{
+  const {data,total}=collect();
+  if(!Object.keys(data).length){showMsg('目前沒有可備份的資料。請先開啟各應用使用後再備份。',false);return}
+  const payload={app:'web-app-backup',version:1,exportedAt:new Date().toISOString(),origin:location.origin,keys:Object.keys(data).length,data};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const d=new Date(),pad=n=>String(n).padStart(2,'0');
+  const name='web-app-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  showMsg('備份已匯出：'+name+'（'+Object.keys(data).length+' 個儲存鍵，約 '+fmt(total)+'）。請把檔案存到安全的地方。',true);
+};
+const fileInput=document.getElementById('fileInput');
+document.getElementById('importBtn').onclick=()=>fileInput.click();
+fileInput.onchange=async()=>{
+  const f=fileInput.files[0];fileInput.value='';if(!f)return;
+  let payload;
+  try{payload=JSON.parse(await f.text())}catch(e){showMsg('無法讀取這個檔案：不是有效的 JSON 備份檔。',false);return}
+  if(!payload||payload.app!=='web-app-backup'||typeof payload.data!=='object'||!payload.data){showMsg('這個檔案不是備份中心的備份檔，已取消還原。',false);return}
+  const keys=Object.keys(payload.data);
+  const when=payload.exportedAt?new Date(payload.exportedAt).toLocaleString('zh-TW'):'未知時間';
+  const appNames=APPS.filter(a=>a.keys.some(k=>k in payload.data)).map(a=>a.name).join('、')||'（無已知應用）';
+  if(!confirm('確定要還原這份備份嗎？\n\n備份時間：'+when+'\n包含應用：'+appNames+'\n儲存鍵：'+keys.length+' 個\n\n還原會覆蓋目前資料，無法復原。'))return;
+  let ok=0;
+  for(const k of keys){try{localStorage.setItem(k,payload.data[k]);ok++}catch(e){}}
+  render();
+  showMsg('還原完成：寫入 '+ok+' / '+keys.length+' 個儲存鍵。請重新開啟各應用確認資料。',ok===keys.length);
+};
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
