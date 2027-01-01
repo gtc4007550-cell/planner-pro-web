@@ -1,6 +1,6 @@
 {
-  "name": "清單 — Things 風格繁體中文版",
-  "short_name": "清單",
+  "name": "Things",
+  "short_name": "Things",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#E3EEFF",
