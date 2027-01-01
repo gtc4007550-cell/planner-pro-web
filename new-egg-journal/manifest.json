@@ -1,0 +1,19 @@
+{
+  "name": "新蛋日記",
+  "short_name": "新蛋日記",
+  "description": "一天一頁 · 一行一念 · 100% 本機離線數位子彈筆記",
+  "id": "/web-app/new-egg-journal/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF6E5",
+  "theme_color": "#D99B26",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

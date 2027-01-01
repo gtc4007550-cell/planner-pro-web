@@ -13,6 +13,6 @@
       "purpose": "any"
     }
   ],
-  "id": "/planner-pro-web/things/",
+  "id": "/web-app/things/",
   "scope": "./"
 }

@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新蛋日記 — 安靜、私密的數位子彈筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F2EFE9;
+      --text: #22201E;
+      --text-muted: #78736A;
+      --border: #E6E1D8;
+      --accent: #D99B26;
+      --accent-soft: rgba(217, 155, 38, 0.14);
+      --accent-hover: #C2871B;
+      --danger: #C84B31;
+      --success: #3E8E63;
+      --dot-grid: rgba(120, 115, 106, 0.12);
+      --shadow: 0 4px 20px rgba(34, 32, 30, 0.05);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #171614;
+      --bg-elevated: #211F1C;
+      --bg-subtle: #2A2723;
+      --text: #EFECE6;
+      --text-muted: #9C968B;
+      --border: #33302B;
+      --accent: #E5A93B;
+      --accent-soft: rgba(229, 169, 59, 0.16);
+      --accent-hover: #F0B84F;
+      --danger: #E06C53;
+      --success: #58B07F;
+      --dot-grid: rgba(239, 236, 230, 0.07);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Layout */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .egg-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
+      background: linear-gradient(135deg, #F6D365 0%, #D99B26 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(217, 155, 38, 0.3);
+      flex-shrink: 0;
+    }
+
+    .egg-logo::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FFFDF8;
+      opacity: 0.9;
+    }
+
+    .brand-text h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .nav-tab {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(217, 155, 38, 0.28);
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Daily Log */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .date-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .date-title h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .date-title .weekday {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Input Bar */
+    .log-input-wrap {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .symbol-selector {
+      display: flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .sym-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sym-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .log-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .log-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-elevated);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Log List */
+    .log-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .log-item:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+    }
+
+    .log-symbol {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .log-symbol:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .log-item.done .log-symbol {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .log-item.done .log-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .log-item.migrated .log-symbol {
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .log-item.migrated .log-text {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .log-text {
+      flex: 1;
+      font-size: 0.96rem;
+      word-break: break-word;
+    }
+
+    .log-actions {
+      display: flex;
+      gap: 4px;
+      opacity: 0.35;
+      transition: opacity 0.15s;
+    }
+
+    .log-item:hover .log-actions {
+      opacity: 1;
+    }
+
+    .act-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .act-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .act-btn.del:hover {
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .legend-bar {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Monthly & Future Log */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-dow {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      cursor: pointer;
+      position: relative;
+      transition: 0.15s;
+    }
+
+    .cal-day:hover:not(.empty) {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+    }
+
+    .cal-day.today {
+      border-color: var(--accent);
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cal-day.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 2px;
+    }
+
+    /* Habit Tracker */
+    .habit-table-wrap {
+      overflow-x: auto;
+    }
+
+    .habit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    .habit-table th, .habit-table td {
+      padding: 8px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .habit-table th:first-child, .habit-table td:first-child {
+      text-align: left;
+      min-width: 130px;
+      font-weight: 500;
+    }
+
+    .habit-cell {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .habit-cell:hover {
+      border-color: var(--accent);
+    }
+
+    .habit-cell.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+    }
+
+    /* Templates */
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .tpl-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .tpl-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .tpl-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tpl-card h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .tpl-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-result-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .search-result-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    .privacy-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 28px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+  <meta name="theme-color" content="#D99B26" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <div class="egg-logo" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1>新蛋日記</h1>
+          <span>一天一頁 · 一行一念 · 100% 本機離線</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="btnSearch" title="全文檢索">🔍 搜尋</button>
+        <button class="icon-btn" id="btnBackup" title="備份與資料主權">💾 備份</button>
+        <button class="icon-btn" id="btnTheme" title="切換深淺色">🌙 深色</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="daily">📝 每日日誌</button>
+      <button class="nav-tab" data-tab="monthly">🗓️ 月曆與未來誌</button>
+      <button class="nav-tab" data-tab="habits">✨ 習慣追蹤</button>
+      <button class="nav-tab" data-tab="templates">📚 9 大內建範本</button>
+    </nav>
+
+    <!-- 1. 每日日誌 -->
+    <section id="tab-daily" class="tab-panel">
+      <div class="card">
+        <div class="date-bar">
+          <div class="date-title">
+            <h2 id="currentDateLabel">2026 年 12 月 29 日</h2>
+            <span class="weekday" id="currentWeekdayLabel">週二</span>
+          </div>
+          <div class="date-controls">
+            <button class="btn-sm" id="prevDay">◀ 前一天</button>
+            <button class="btn-sm" id="goToday">今天</button>
+            <button class="btn-sm" id="nextDay">後一天 ▶</button>
+          </div>
+        </div>
+
+        <div class="log-input-wrap">
+          <div class="symbol-selector" role="group" aria-label="選擇符號">
+            <button class="sym-btn active" data-sym="task" title="任務">• 任務</button>
+            <button class="sym-btn" data-sym="note" title="筆記">- 筆記</button>
+            <button class="sym-btn" data-sym="event" title="事件">○ 事件</button>
+          </div>
+          <input type="text" id="logInput" class="log-input" placeholder="寫下一行念頭、任務或事件… (按 Enter 新增)" />
+          <button class="btn-primary" id="addLogBtn">新增一行</button>
+        </div>
+
+        <ul class="log-list" id="logList"></ul>
+
+        <div class="legend-bar">
+          <span><strong>•</strong> 任務（點擊切換完成 ×）</span>
+          <span><strong>-</strong> 筆記</span>
+          <span><strong>○</strong> 事件</span>
+          <span><strong>&gt;</strong> 順延至明天</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 月曆與未來誌 -->
+    <section id="tab-monthly" class="tab-panel hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="cal-header">
+            <h3 id="calMonthLabel">2026 年 12 月</h3>
+            <div class="date-controls">
+              <button class="btn-sm" id="prevMonth">◀</button>
+              <button class="btn-sm" id="nextMonth">▶</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-top:12px;">
+            💡 金色圓點代表該日已有日記記錄，點擊日期即可跳轉檢視。
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:12px;">🎯 本月目標 &amp; 未來誌</h3>
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <input type="text" id="goalInput" class="log-input" placeholder="新增本月目標或未來計畫…" style="min-width:0;" />
+            <button class="btn-primary" id="addGoalBtn">新增</button>
+          </div>
+          <ul class="log-list" id="goalList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 習慣追蹤 -->
+    <section id="tab-habits" class="tab-panel hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div>
+            <h3>✨ 本月習慣打卡</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted);">輕點圓圈完成今日打卡，累積你的每日連勝。</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="habitInput" class="log-input" placeholder="新增習慣名稱…" style="min-width:160px; padding:6px 12px;" />
+            <button class="btn-primary" id="addHabitBtn" style="padding:6px 14px;">新增習慣</button>
+          </div>
+        </div>
+        <div class="habit-table-wrap">
+          <table class="habit-table" id="habitTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 9 大內建範本 -->
+    <section id="tab-templates" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-bottom:6px;">📚 9 大實用內建範本</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:18px;">
+          無需繁瑣設定，點擊「套用到今日日誌」即可將結構化的引導行直接寫入今天的頁面。
+        </p>
+        <div class="templates-grid" id="templatesGrid"></div>
+      </div>
+    </section>
+
+    <div class="privacy-footer">
+      🔒 新蛋日記 · 無帳號、無伺服器、無追蹤 · 所有資料皆安全儲存在你的瀏覽器本機中
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🔍 全文檢索</h3>
+        <button class="btn-sm" onclick="closeModal('searchModal')">✕ 關閉</button>
+      </div>
+      <input type="text" id="searchInput" class="log-input" placeholder="輸入關鍵字搜尋所有日誌與目標…" style="width:100%; margin-bottom:14px;" />
+      <div id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>💾 資料主權與本機備份</h3>
+        <button class="btn-sm" onclick="closeModal('backupModal')">✕ 關閉</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">
+        你的文字永遠不會離開你的裝置。你可以隨時匯出標準 JSON 備份檔，或從備份檔還原。
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-primary" id="exportJsonBtn">📥 匯出 JSON 備份</button>
+        <label class="icon-btn" style="cursor:pointer;">
+          📤 匯入 JSON 還原
+          <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'new_egg_journal_v1';
+
+    const TEMPLATES = [
+      { id: 'habit', tag: '紀律', title: '習慣追蹤', desc: '每天輕點畫圈，月底看見自己的連勝成就。', lines: [
+        { type: 'task', text: '檢視本月習慣打卡進度' },
+        { type: 'note', text: '今日維持得最好的習慣：' }
+      ]},
+      { id: 'weekly', tag: '反思', title: '週回顧', desc: '盤點本週收穫與卡點，寫下下週 3 個核心聚焦。', lines: [
+        { type: 'note', text: '本週最值得慶祝的 3 件事：' },
+        { type: 'note', text: '本週遇到的卡點與調整：' },
+        { type: 'task', text: '設定下週 3 個核心聚焦' }
+      ]},
+      { id: 'monthly', tag: '規劃', title: '月回顧', desc: '總結生活與重大事件，設定下個月的主題關鍵字。', lines: [
+        { type: 'note', text: '本月重要事件與心情總結：' },
+        { type: 'task', text: '設定下個月的主題關鍵字' }
+      ]},
+      { id: 'project', tag: '行動', title: '專案計畫', desc: '把宏大目標拆解成可立即執行的微步驟清單。', lines: [
+        { type: 'task', text: '定義專案完成的最小可行標準' },
+        { type: 'task', text: '拆解第一步：15 分鐘內可完成的小任務' }
+      ]},
+      { id: 'braindump', tag: '減壓', title: '腦力傾瀉', desc: '將腦中雜念逐行倒出，釋放工作記憶空間。', lines: [
+        { type: 'note', text: '此刻腦中盤旋的想法：' },
+        { type: 'task', text: '挑出其中一件今天就能解決的事' }
+      ]},
+      { id: 'reading', tag: '學習', title: '閱讀清單', desc: '記錄待讀書單，並為每本書寫下 1-3 個核心洞見。', lines: [
+        { type: 'task', text: '閱讀進度：' },
+        { type: 'note', text: '今日讀到的核心洞見：' }
+      ]},
+      { id: 'gratitude', tag: '正念', title: '感恩日記', desc: '每天記錄微小而真實的美好瞬間。', lines: [
+        { type: 'note', text: '今天感謝的一件小事：' },
+        { type: 'note', text: '今天讓我感到平靜的時刻：' }
+      ]},
+      { id: 'annual', tag: '願景', title: '年度目標', desc: '為生活四大象限設定願景與可衡量的領先指標。', lines: [
+        { type: 'note', text: '健康 / 事業 / 關係 / 成長 四象限檢視：' },
+        { type: 'task', text: '寫下本季最重要的領先指標' }
+      ]},
+      { id: 'ideas', tag: '創作', title: '靈感庫', desc: '隨時捕捉閃現的靈感，建立專屬創意池。', lines: [
+        { type: 'note', text: '靈感閃現：' }
+      ]}
+    ];
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(key) {
+      const [y, m, d] = key.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    const todayKey = formatDateKey(new Date());
+
+    let memoryFallback = null;
+
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return memoryFallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      memoryFallback = value;
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Sandboxed iframe without allow-same-origin: keep in memory
+      }
+    }
+
+    function loadState() {
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      return {
+        theme: 'light',
+        logs: {
+          [todayKey]: [
+            { id: '1', type: 'task', text: '完成新蛋日記的今日規劃', status: 'done' },
+            { id: '2', type: 'task', text: '體驗點擊左側符號切換完成或順延', status: 'open' },
+            { id: '3', type: 'event', text: '15:00 喝杯熱茶休息一下', status: 'open' },
+            { id: '4', type: 'note', text: '靈感：一天一頁、一行一念，讓大腦安靜下來', status: 'open' }
+          ]
+        },
+        goals: [
+          { id: 'g1', text: '維持每天睡前寫 3 行新蛋日記', done: false },
+          { id: 'g2', text: '每週至少運動 3 次', done: false }
+        ],
+        habits: [
+          { id: 'h1', name: '早起喝溫水', checks: { [todayKey]: true } },
+          { id: 'h2', name: '閱讀 20 分鐘', checks: {} },
+          { id: 'h3', name: '睡前感恩', checks: {} }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentDate = new Date();
+    let calDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+    let selectedSymbol = 'task';
+
+    function saveState() {
+      safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Theme
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      document.getElementById('btnTheme').textContent = state.theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
+    }
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    // Tabs
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+        if (btn.dataset.tab === 'monthly') renderMonthly();
+        if (btn.dataset.tab === 'habits') renderHabits();
+      });
+    });
+
+    // Symbol selector
+    document.querySelectorAll('.sym-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sym-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSymbol = btn.dataset.sym;
+        document.getElementById('logInput').focus();
+      });
+    });
+
+    // Daily Log
+    const weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
+
+    function getSymbolChar(item) {
+      if (item.status === 'done') return '×';
+      if (item.status === 'migrated') return '>';
+      if (item.type === 'note') return '-';
+      if (item.type === 'event') return '○';
+      return '•';
+    }
+
+    function renderDaily() {
+      const key = formatDateKey(currentDate);
+      document.getElementById('currentDateLabel').textContent =
+        `${currentDate.getFullYear()} 年 ${currentDate.getMonth() + 1} 月 ${currentDate.getDate()} 日`;
+      document.getElementById('currentWeekdayLabel').textContent =
+        key === todayKey ? `${weekdays[currentDate.getDay()]} · 今天` : weekdays[currentDate.getDay()];
+
+      const list = document.getElementById('logList');
+      const items = state.logs[key] || [];
+      list.innerHTML = '';
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty-state">這一天還沒有記錄，寫下第一行念頭吧 ✨</div>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const li = document.createElement('li');
+        li.className = `log-item ${item.status === 'done' ? 'done' : ''} ${item.status === 'migrated' ? 'migrated' : ''}`;
+
+        const symBtn = document.createElement('button');
+        symBtn.className = 'log-symbol';
+        symBtn.textContent = getSymbolChar(item);
+        symBtn.title = '點擊切換狀態';
+        symBtn.onclick = () => {
+          item.status = item.status === 'done' ? 'open' : 'done';
+          saveState();
+          renderDaily();
+        };
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'log-text';
+        textSpan.textContent = item.text;
+
+        const actions = document.createElement('div');
+        actions.className = 'log-actions';
+
+        const migrateBtn = document.createElement('button');
+        migrateBtn.className = 'act-btn';
+        migrateBtn.textContent = '>';
+        migrateBtn.title = '順延至明天';
+        migrateBtn.onclick = () => {
+          const nextD = new Date(currentDate);
+          nextD.setDate(nextD.getDate() + 1);
+          const nextKey = formatDateKey(nextD);
+          item.status = 'migrated';
+          if (!state.logs[nextKey]) state.logs[nextKey] = [];
+          state.logs[nextKey].push({
+            id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+            type: item.type,
+            text: item.text,
+            status: 'open'
+          });
+          saveState();
+          renderDaily();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'act-btn del';
+        delBtn.textContent = '✕';
+        delBtn.title = '刪除';
+        delBtn.onclick = () => {
+          state.logs[key] = state.logs[key].filter(x => x.id !== item.id);
+          saveState();
+          renderDaily();
+        };
+
+        actions.append(migrateBtn, delBtn);
+        li.append(symBtn, textSpan, actions);
+        list.appendChild(li);
+      });
+    }
+
+    function addLogLine() {
+      const input = document.getElementById('logInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const key = formatDateKey(currentDate);
+      if (!state.logs[key]) state.logs[key] = [];
+      state.logs[key].push({
+        id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+        type: selectedSymbol,
+        text,
+        status: 'open'
+      });
+      input.value = '';
+      saveState();
+      renderDaily();
+    }
+
+    document.getElementById('addLogBtn').addEventListener('click', addLogLine);
+    document.getElementById('logInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addLogLine();
+    });
+
+    document.getElementById('prevDay').onclick = () => { currentDate.setDate(currentDate.getDate() - 1); renderDaily(); };
+    document.getElementById('nextDay').onclick = () => { currentDate.setDate(currentDate.getDate() + 1); renderDaily(); };
+    document.getElementById('goToday').onclick = () => { currentDate = new Date(); renderDaily(); };
+
+    // Monthly & Future Log
+    function renderMonthly() {
+      const y = calDate.getFullYear();
+      const m = calDate.getMonth();
+      document.getElementById('calMonthLabel').textContent = `${y} 年 ${m + 1} 月`;
+
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+      ['日', '一', '二', '三', '四', '五', '六'].forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-dow';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      const selectedKey = formatDateKey(currentDate);
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(y, m, d);
+        const key = formatDateKey(cellDate);
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        if (key === todayKey) cell.classList.add('today');
+        if (key === selectedKey) cell.classList.add('selected');
+        cell.textContent = d;
+
+        if (state.logs[key] && state.logs[key].length > 0) {
+          const dot = document.createElement('div');
+          dot.className = 'cal-dot';
+          cell.appendChild(dot);
+        }
+
+        cell.onclick = () => {
+          currentDate = cellDate;
+          document.querySelector('[data-tab="daily"]').click();
+          renderDaily();
+        };
+        grid.appendChild(cell);
+      }
+
+      // Goals
+      const goalList = document.getElementById('goalList');
+      goalList.innerHTML = '';
+      state.goals.forEach(g => {
+        const li = document.createElement('li');
+        li.className = `log-item ${g.done ? 'done' : ''}`;
+        const sym = document.createElement('button');
+        sym.className = 'log-symbol';
+        sym.textContent = g.done ? '×' : '•';
+        sym.onclick = () => { g.done = !g.done; saveState(); renderMonthly(); };
+
+        const span = document.createElement('span');
+        span.className = 'log-text';
+        span.textContent = g.text;
+
+        const del = document.createElement('button');
+        del.className = 'act-btn del';
+        del.textContent = '✕';
+        del.onclick = () => { state.goals = state.goals.filter(x => x.id !== g.id); saveState(); renderMonthly(); };
+
+        li.append(sym, span, del);
+        goalList.appendChild(li);
+      });
+    }
+
+    document.getElementById('prevMonth').onclick = () => { calDate.setMonth(calDate.getMonth() - 1); renderMonthly(); };
+    document.getElementById('nextMonth').onclick = () => { calDate.setMonth(calDate.getMonth() + 1); renderMonthly(); };
+    document.getElementById('addGoalBtn').onclick = () => {
+      const inp = document.getElementById('goalInput');
+      if (!inp.value.trim()) return;
+      state.goals.push({ id: Date.now().toString(), text: inp.value.trim(), done: false });
+      inp.value = '';
+      saveState();
+      renderMonthly();
+    };
+
+    // Habits
+    function renderHabits() {
+      const table = document.getElementById('habitTable');
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth();
+      // Show last 10 days for clean mobile-friendly view
+      const days = [];
+      for (let i = 9; i >= 0; i--) {
+        const d = new Date(y, m, now.getDate() - i);
+        days.push({ key: formatDateKey(d), label: `${d.getMonth() + 1}/${d.getDate()}` });
+      }
+
+      let html = '<thead><tr><th>習慣</th>';
+      days.forEach(d => { html += `<th>${d.label}</th>`; });
+      html += '<th>操作</th></tr></thead><tbody>';
+
+      state.habits.forEach(h => {
+        html += `<tr><td>${h.name}</td>`;
+        days.forEach(d => {
+          const checked = !!h.checks[d.key];
+          html += `<td><span class="habit-cell ${checked ? 'checked' : ''}" data-hid="${h.id}" data-dkey="${d.key}">${checked ? '✓' : ''}</span></td>`;
+        });
+        html += `<td><button class="act-btn del" data-del-habit="${h.id}" title="刪除習慣">✕</button></td></tr>`;
+      });
+      html += '</tbody>';
+      table.innerHTML = html;
+
+      table.querySelectorAll('.habit-cell').forEach(cell => {
+        cell.onclick = () => {
+          const h = state.habits.find(x => x.id === cell.dataset.hid);
+          const dk = cell.dataset.dkey;
+          h.checks[dk] = !h.checks[dk];
+          saveState();
+          renderHabits();
+        };
+      });
+
+      table.querySelectorAll('[data-del-habit]').forEach(btn => {
+        btn.onclick = () => {
+          state.habits = state.habits.filter(x => x.id !== btn.dataset.delHabit);
+          saveState();
+          renderHabits();
+        };
+      });
+    }
+
+    document.getElementById('addHabitBtn').onclick = () => {
+      const inp = document.getElementById('habitInput');
+      if (!inp.value.trim()) return;
+      state.habits.push({ id: Date.now().toString(), name: inp.value.trim(), checks: {} });
+      inp.value = '';
+      saveState();
+      renderHabits();
+    };
+
+    // Templates
+    function renderTemplates() {
+      const grid = document.getElementById('templatesGrid');
+      grid.innerHTML = '';
+      TEMPLATES.forEach(tpl => {
+        const card = document.createElement('div');
+        card.className = 'tpl-card';
+        card.innerHTML = `
+          <div>
+            <span class="tpl-tag">${tpl.tag}</span>
+            <h3>${tpl.title}</h3>
+            <p>${tpl.desc}</p>
+          </div>
+          <button class="btn-sm" style="width:100%; padding:8px;">＋ 套用到今日日誌</button>
+        `;
+        card.querySelector('button').onclick = () => {
+          const key = formatDateKey(currentDate);
+          if (!state.logs[key]) state.logs[key] = [];
+          tpl.lines.forEach(l => {
+            state.logs[key].push({
+              id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+              type: l.type,
+              text: l.text,
+              status: 'open'
+            });
+          });
+          saveState();
+          document.querySelector('[data-tab="daily"]').click();
+          renderDaily();
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    // Modals
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.getElementById('btnSearch').onclick = () => {
+      openModal('searchModal');
+      document.getElementById('searchInput').focus();
+      runSearch('');
+    };
+
+    document.getElementById('btnBackup').onclick = () => openModal('backupModal');
+
+    function runSearch(q) {
+      const resDiv = document.getElementById('searchResults');
+      const query = q.trim().toLowerCase();
+      const results = [];
+      Object.entries(state.logs).forEach(([dateKey, items]) => {
+        items.forEach(item => {
+          if (!query || item.text.toLowerCase().includes(query)) {
+            results.push({ dateKey, item });
+          }
+        });
+      });
+      if (results.length === 0) {
+        resDiv.innerHTML = `<p style="color:var(--text-muted); font-size:0.86rem;">找不到符合的記錄。</p>`;
+        return;
+      }
+      resDiv.innerHTML = '';
+      results.slice(0, 20).forEach(r => {
+        const div = document.createElement('div');
+        div.className = 'search-result-item';
+        div.innerHTML = `<div style="font-size:0.75rem; color:var(--accent);">${r.dateKey}</div><div>${getSymbolChar(r.item)} ${r.item.text}</div>`;
+        div.onclick = () => {
+          currentDate = parseDateKey(r.dateKey);
+          closeModal('searchModal');
+          document.querySelector('[data-tab="daily"]').click();
+          renderDaily();
+        };
+        resDiv.appendChild(div);
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => runSearch(e.target.value));
+
+    // Backup Export / Import
+    document.getElementById('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `new-egg-journal-${todayKey}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.logs) {
+            state = parsed;
+            saveState();
+            applyTheme();
+            renderDaily();
+            closeModal('backupModal');
+            alert('備份還原成功！');
+          }
+        } catch (err) {
+          alert('JSON 格式無效，請確認檔案是否正確。');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Init
+    applyTheme();
+    renderDaily();
+    renderTemplates();
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
