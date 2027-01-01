@@ -3,35 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>棠的應用入口</title>
+<title>棠的開發項目</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#F7F5F0;color:#222;min-height:100dvh;padding:28px 18px calc(28px + env(safe-area-inset-bottom))}
-h1{font-size:26px;font-weight:800;margin-bottom:6px}
-p.sub{color:#777;font-size:14px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px}
-a.card{display:block;text-decoration:none;color:#222;background:#fff;border-radius:22px;padding:20px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .15s}
-a.card:active{transform:scale(.97)}
-.ic{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;color:#fff;font-weight:800}
-.planner{background:linear-gradient(135deg,#8B5CF6,#6D28D9)}
-.things{background:linear-gradient(135deg,#3B82F6,#1D4ED8)}
-.spring{background:linear-gradient(135deg,#FBBF24,#F59E0B)}
-.egg{background:linear-gradient(135deg,#FFF6E5,#FDE9C8);border:1px solid #F0D9A8}
-.name{font-size:17px;font-weight:700}
-.desc{font-size:13px;color:#888;margin-top:3px;line-height:1.45}
-footer{margin-top:24px;font-size:12.5px;color:#aaa;max-width:560px;line-height:1.6}
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;color:#26221C;min-height:100dvh;
+background:
+ radial-gradient(900px 500px at 85% -10%,rgba(245,158,11,.14),transparent 60%),
+ radial-gradient(800px 500px at -10% 30%,rgba(124,58,237,.10),transparent 60%),
+ linear-gradient(180deg,#FBF8F2,#F4EFE5);
+padding:34px 18px calc(34px + env(safe-area-inset-bottom))}
+.wrap{max-width:620px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.35em;color:#B08A3C;font-weight:700}
+h1{font-size:32px;font-weight:800;letter-spacing:.02em;margin:8px 0 6px}
+.sub{color:#8A8172;font-size:14px;line-height:1.6;margin-bottom:26px}
+.list{display:flex;flex-direction:column;gap:14px}
+a.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:rgba(255,255,255,.82);
+border:1px solid rgba(176,138,60,.16);border-radius:24px;padding:18px;box-shadow:0 6px 22px rgba(90,70,30,.07);
+backdrop-filter:blur(6px);transition:transform .16s,box-shadow .16s}
+a.card:active{transform:scale(.985)}
+.ic{flex:0 0 64px;width:64px;height:64px;border-radius:18px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.ic svg{width:100%;height:100%;display:block}
+.body{flex:1;min-width:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name{font-size:18px;font-weight:750}
+.badge{font-size:11px;font-weight:700;color:#1E7A46;background:#E4F4EA;border-radius:999px;padding:2px 8px}
+.desc{font-size:13.5px;color:#6E6656;line-height:1.55;margin-top:4px}
+.meta{font-size:12px;color:#A79B85;margin-top:7px;display:flex;gap:12px;flex-wrap:wrap}
+.arrow{flex:0 0 auto;color:#C9BBA0;font-size:22px;font-weight:300}
+footer{margin-top:26px;font-size:12.5px;color:#A79B85;line-height:1.7;text-align:center}
 </style>
 </head>
 <body>
-<h1>棠的應用入口</h1>
-<p class="sub">點選進入各應用；用 Chrome 開啟後可各自安裝成獨立程式。</p>
-<div class="grid">
-<a class="card" href="./planner/"><div class="ic planner">📅</div><div class="name">Planner Pro</div><div class="desc">行事曆・任務・筆記・番茄鐘</div></a>
-<a class="card" href="./things/"><div class="ic things">✓</div><div class="name">Things</div><div class="desc">任務管理・專案・標籤</div></a>
-<a class="card" href="./springpad/"><div class="ic spring">📒</div><div class="name">Springpad</div><div class="desc">筆記與收集簿</div></a>
-<a class="card" href="https://gtc4007550-cell.github.io/new-egg-journal/"><div class="ic egg">🍳</div><div class="name">新蛋日記</div><div class="desc">一天一頁・數位子彈筆記</div></a>
+<div class="wrap">
+<div class="eyebrow">PROJECTS</div>
+<h1>棠的開發項目</h1>
+<p class="sub">自建網頁應用一覽。點選進入；用 Chrome 開啟後，可各自安裝成獨立程式，資料存於瀏覽器本機、支援離線。</p>
+<div class="list">
+
+<a class="card" href="./planner/">
+<div class="ic"><svg viewBox="0 0 512 512"><defs><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#6D28D9"/></linearGradient></defs><rect width="512" height="512" fill="url(#gp)"/><rect x="116" y="132" width="280" height="264" rx="28" fill="#fff"/><path d="M116 160a28 28 0 0 1 28-28h224a28 28 0 0 1 28 28v44H116z" fill="#EDE9FE"/><rect x="168" y="104" width="26" height="64" rx="13" fill="#F59E0B"/><rect x="318" y="104" width="26" height="64" rx="13" fill="#F59E0B"/><g fill="#C4B5FD"><circle cx="176" cy="252" r="17"/><circle cx="256" cy="252" r="17"/><circle cx="336" cy="252" r="17"/><circle cx="176" cy="322" r="17"/><circle cx="336" cy="322" r="17"/></g><circle cx="256" cy="322" r="30" fill="#F59E0B"/><path d="M242 322l10 10 20-22" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="body">
+<div class="row"><span class="name">Planner Pro</span><span class="badge">已上線</span></div>
+<div class="desc">繁體中文行事曆、任務、筆記與番茄鐘專注工具，免安裝 PWA。</div>
+<div class="meta"><span>完成日期 2026-12-25</span><span>路徑 /planner/</span></div>
+</div><div class="arrow">›</div></a>
+
+<a class="card" href="./springpad/">
+<div class="ic"><svg viewBox="0 0 512 512"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><rect width="512" height="512" fill="url(#gs)"/><rect x="140" y="96" width="252" height="320" rx="24" fill="#fff"/><g fill="none" stroke="#92400E" stroke-width="14"><circle cx="140" cy="160" r="17"/><circle cx="140" cy="256" r="17"/><circle cx="140" cy="352" r="17"/></g><g stroke="#FCD34D" stroke-width="20" stroke-linecap="round"><path d="M205 185h125"/><path d="M205 256h125"/><path d="M205 327h80"/></g><path d="M330 96h44v92l-22-18-22 18z" fill="#EF4444"/></svg></div>
+<div class="body">
+<div class="row"><span class="name">Springpad Classic</span><span class="badge">已上線</span></div>
+<div class="desc">2013–2014 年 Springpad 經典介面重製版，筆記、收集簿與卡片看板。</div>
+<div class="meta"><span>完成日期 2026-12-27</span><span>路徑 /springpad/</span></div>
+</div><div class="arrow">›</div></a>
+
+<a class="card" href="https://gtc4007550-cell.github.io/new-egg-journal/">
+<div class="ic"><svg viewBox="0 0 512 512"><defs><linearGradient id="ge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6E5"/><stop offset="1" stop-color="#FDE9C8"/></linearGradient></defs><rect width="512" height="512" fill="url(#ge)"/><path d="M256 66c-88 0-150 134-150 234 0 92 67 150 150 150s150-58 150-150c0-100-62-234-150-234z" fill="#fff" stroke="#D99B26" stroke-width="16"/><circle cx="256" cy="306" r="72" fill="#F59E0B"/><circle cx="232" cy="282" r="22" fill="#FCD34D"/></svg></div>
+<div class="body">
+<div class="row"><span class="name">新蛋日記</span><span class="badge">已上線</span></div>
+<div class="desc">安靜、私密的數位子彈筆記，一天一頁、一行一念，100% 本機離線。</div>
+<div class="meta"><span>完成日期 2026-12-30</span><span>獨立儲存庫</span></div>
+</div><div class="arrow">›</div></a>
+
+<a class="card" href="./things/">
+<div class="ic"><svg viewBox="0 0 512 512"><defs><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><rect width="512" height="512" fill="url(#gt)"/><circle cx="256" cy="256" r="138" fill="none" stroke="#fff" stroke-width="42"/><path d="M188 262l48 48 92-104" stroke="#fff" stroke-width="46" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="body">
+<div class="row"><span class="name">Things</span><span class="badge">已上線</span></div>
+<div class="desc">Things 風格繁體中文任務管理：收件匣、今天、專案進度環、標籤與快速尋找。</div>
+<div class="meta"><span>完成日期 2026-12-31</span><span>路徑 /things/</span></div>
+</div><div class="arrow">›</div></a>
+
 </div>
-<footer>四支應用同層並列、各自安裝、互不覆蓋。資料存於瀏覽器本機。</footer>
+<footer>四支應用同層並列、專屬圖標與身分，可各自安裝、互不覆蓋。</footer>
+</div>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => {
