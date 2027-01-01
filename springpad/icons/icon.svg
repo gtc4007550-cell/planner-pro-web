@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#F2B21B"/>
-  <rect x="56" y="56" width="400" height="400" rx="36" fill="#FFFDF4" stroke="#B27206" stroke-width="10"/>
-  <rect x="56" y="56" width="52" height="400" fill="#D98212"/>
-  <text x="292" y="300" text-anchor="middle" font-family="sans-serif" font-size="230" font-weight="700" fill="#3D4249">S</text>
-  <g stroke="#D8D3C6" stroke-width="10" stroke-linecap="round">
-    <line x1="160" y1="356" x2="420" y2="356"/>
-    <line x1="160" y1="398" x2="420" y2="398"/>
-  </g>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<rect x="140" y="96" width="252" height="320" rx="24" fill="#FFFFFF"/>
+<g fill="none" stroke="#92400E" stroke-width="14"><circle cx="140" cy="160" r="17"/><circle cx="140" cy="256" r="17"/><circle cx="140" cy="352" r="17"/></g>
+<g stroke="#FCD34D" stroke-width="20" stroke-linecap="round"><path d="M205 185h125"/><path d="M205 256h125"/><path d="M205 327h80"/></g>
+<path d="M330 96h44v92l-22-18-22 18z" fill="#EF4444"/>
 </svg>
