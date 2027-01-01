@@ -12,5 +12,7 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "/planner-pro-web/things/",
+  "scope": "./"
 }
